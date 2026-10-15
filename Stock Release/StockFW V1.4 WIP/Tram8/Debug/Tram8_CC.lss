@@ -1,0 +1,2433 @@
+
+Tram8_CC.elf:     file format elf32-avr
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .text         00000b4c  00000000  00000000  00000094  2**1
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .data         00000118  00800060  00000b4c  00000be0  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          00000018  00800178  00800178  00000cf8  2**0
+                  ALLOC
+  3 .comment      00000030  00000000  00000000  00000cf8  2**0
+                  CONTENTS, READONLY
+  4 .note.gnu.avr.deviceinfo 0000003c  00000000  00000000  00000d28  2**2
+                  CONTENTS, READONLY
+  5 .debug_aranges 00000158  00000000  00000000  00000d68  2**3
+                  CONTENTS, READONLY, DEBUGGING
+  6 .debug_info   00001593  00000000  00000000  00000ec0  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  7 .debug_abbrev 000008dd  00000000  00000000  00002453  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  8 .debug_line   00001210  00000000  00000000  00002d30  2**0
+                  CONTENTS, READONLY, DEBUGGING
+  9 .debug_frame  0000027c  00000000  00000000  00003f40  2**2
+                  CONTENTS, READONLY, DEBUGGING
+ 10 .debug_str    00000637  00000000  00000000  000041bc  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 11 .debug_loc    00000aa2  00000000  00000000  000047f3  2**0
+                  CONTENTS, READONLY, DEBUGGING
+ 12 .debug_ranges 000000a8  00000000  00000000  00005295  2**0
+                  CONTENTS, READONLY, DEBUGGING
+
+Disassembly of section .text:
+
+00000000 <__vectors>:
+   0:	2a c0       	rjmp	.+84     	; 0x56 <__ctors_end>
+   2:	44 c0       	rjmp	.+136    	; 0x8c <__bad_interrupt>
+   4:	43 c0       	rjmp	.+134    	; 0x8c <__bad_interrupt>
+   6:	42 c0       	rjmp	.+132    	; 0x8c <__bad_interrupt>
+   8:	41 c0       	rjmp	.+130    	; 0x8c <__bad_interrupt>
+   a:	40 c0       	rjmp	.+128    	; 0x8c <__bad_interrupt>
+   c:	cd c3       	rjmp	.+1946   	; 0x7a8 <__vector_6>
+   e:	3e c0       	rjmp	.+124    	; 0x8c <__bad_interrupt>
+  10:	3d c0       	rjmp	.+122    	; 0x8c <__bad_interrupt>
+  12:	3c c0       	rjmp	.+120    	; 0x8c <__bad_interrupt>
+  14:	3b c0       	rjmp	.+118    	; 0x8c <__bad_interrupt>
+  16:	6a c1       	rjmp	.+724    	; 0x2ec <__vector_11>
+  18:	39 c0       	rjmp	.+114    	; 0x8c <__bad_interrupt>
+  1a:	38 c0       	rjmp	.+112    	; 0x8c <__bad_interrupt>
+  1c:	37 c0       	rjmp	.+110    	; 0x8c <__bad_interrupt>
+  1e:	36 c0       	rjmp	.+108    	; 0x8c <__bad_interrupt>
+  20:	35 c0       	rjmp	.+106    	; 0x8c <__bad_interrupt>
+  22:	34 c0       	rjmp	.+104    	; 0x8c <__bad_interrupt>
+  24:	33 c0       	rjmp	.+102    	; 0x8c <__bad_interrupt>
+  26:	08 c1       	rjmp	.+528    	; 0x238 <set_pin_inv+0x10>
+  28:	09 c1       	rjmp	.+530    	; 0x23c <set_pin_inv+0x14>
+  2a:	0a c1       	rjmp	.+532    	; 0x240 <set_pin_inv+0x18>
+  2c:	0b c1       	rjmp	.+534    	; 0x244 <set_pin_inv+0x1c>
+  2e:	0c c1       	rjmp	.+536    	; 0x248 <set_pin_inv+0x20>
+  30:	0d c1       	rjmp	.+538    	; 0x24c <set_pin_inv+0x24>
+  32:	0e c1       	rjmp	.+540    	; 0x250 <set_pin_inv+0x28>
+  34:	0f c1       	rjmp	.+542    	; 0x254 <set_pin_inv+0x2c>
+  36:	18 c1       	rjmp	.+560    	; 0x268 <clear_pin_inv+0x10>
+  38:	19 c1       	rjmp	.+562    	; 0x26c <clear_pin_inv+0x14>
+  3a:	1a c1       	rjmp	.+564    	; 0x270 <clear_pin_inv+0x18>
+  3c:	1b c1       	rjmp	.+566    	; 0x274 <clear_pin_inv+0x1c>
+  3e:	1c c1       	rjmp	.+568    	; 0x278 <clear_pin_inv+0x20>
+  40:	1d c1       	rjmp	.+570    	; 0x27c <clear_pin_inv+0x24>
+  42:	1e c1       	rjmp	.+572    	; 0x280 <clear_pin_inv+0x28>
+  44:	1f c1       	rjmp	.+574    	; 0x284 <clear_pin_inv+0x2c>
+  46:	2f c2       	rjmp	.+1118   	; 0x4a6 <__stack+0x47>
+  48:	33 c2       	rjmp	.+1126   	; 0x4b0 <__stack+0x51>
+  4a:	37 c2       	rjmp	.+1134   	; 0x4ba <__stack+0x5b>
+  4c:	3b c2       	rjmp	.+1142   	; 0x4c4 <__stack+0x65>
+  4e:	3f c2       	rjmp	.+1150   	; 0x4ce <__stack+0x6f>
+  50:	43 c2       	rjmp	.+1158   	; 0x4d8 <__stack+0x79>
+  52:	47 c2       	rjmp	.+1166   	; 0x4e2 <__stack+0x83>
+  54:	4b c2       	rjmp	.+1174   	; 0x4ec <__stack+0x8d>
+
+00000056 <__ctors_end>:
+  56:	11 24       	eor	r1, r1
+  58:	1f be       	out	0x3f, r1	; 63
+  5a:	cf e5       	ldi	r28, 0x5F	; 95
+  5c:	d4 e0       	ldi	r29, 0x04	; 4
+  5e:	de bf       	out	0x3e, r29	; 62
+  60:	cd bf       	out	0x3d, r28	; 61
+
+00000062 <__do_copy_data>:
+  62:	11 e0       	ldi	r17, 0x01	; 1
+  64:	a0 e6       	ldi	r26, 0x60	; 96
+  66:	b0 e0       	ldi	r27, 0x00	; 0
+  68:	ec e4       	ldi	r30, 0x4C	; 76
+  6a:	fb e0       	ldi	r31, 0x0B	; 11
+  6c:	02 c0       	rjmp	.+4      	; 0x72 <__do_copy_data+0x10>
+  6e:	05 90       	lpm	r0, Z+
+  70:	0d 92       	st	X+, r0
+  72:	a8 37       	cpi	r26, 0x78	; 120
+  74:	b1 07       	cpc	r27, r17
+  76:	d9 f7       	brne	.-10     	; 0x6e <__do_copy_data+0xc>
+
+00000078 <__do_clear_bss>:
+  78:	21 e0       	ldi	r18, 0x01	; 1
+  7a:	a8 e7       	ldi	r26, 0x78	; 120
+  7c:	b1 e0       	ldi	r27, 0x01	; 1
+  7e:	01 c0       	rjmp	.+2      	; 0x82 <.do_clear_bss_start>
+
+00000080 <.do_clear_bss_loop>:
+  80:	1d 92       	st	X+, r1
+
+00000082 <.do_clear_bss_start>:
+  82:	a0 39       	cpi	r26, 0x90	; 144
+  84:	b2 07       	cpc	r27, r18
+  86:	e1 f7       	brne	.-8      	; 0x80 <.do_clear_bss_loop>
+  88:	dd d3       	rcall	.+1978   	; 0x844 <main>
+  8a:	5e c5       	rjmp	.+2748   	; 0xb48 <_exit>
+
+0000008c <__bad_interrupt>:
+  8c:	b9 cf       	rjmp	.-142    	; 0x0 <__vectors>
+
+0000008e <TWI_READ_BULK>:
+		return Returnval;	
+
+}
+
+
+uint8_t TWI_READ_BULK(uint8_t ICAddr, uint8_t Offset, uint8_t Length, uint8_t (*Readout)[]){
+  8e:	f9 01       	movw	r30, r18
+		
+		//uint8_t Returnval = 0;
+		
+		TWSR=0;					//prescaler = 1 = (4^0)
+  90:	11 b8       	out	0x01, r1	; 1
+		TWBR=TW_Bautrate;
+  92:	9c e0       	ldi	r25, 0x0C	; 12
+  94:	90 b9       	out	0x00, r25	; 0
+		
+		//STOP
+		TWCR=TWCR_STOP;
+  96:	94 e9       	ldi	r25, 0x94	; 148
+  98:	96 bf       	out	0x36, r25	; 54
+
+		
+		/****Start ****/
+		TWCR=TWCR_START;
+  9a:	94 ea       	ldi	r25, 0xA4	; 164
+  9c:	96 bf       	out	0x36, r25	; 54
+		while (!(TWCR & (1<<TWINT)))
+  9e:	06 b6       	in	r0, 0x36	; 54
+  a0:	07 fe       	sbrs	r0, 7
+  a2:	fd cf       	rjmp	.-6      	; 0x9e <TWI_READ_BULK+0x10>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_START)
+  a4:	91 b1       	in	r25, 0x01	; 1
+  a6:	98 7f       	andi	r25, 0xF8	; 248
+  a8:	98 30       	cpi	r25, 0x08	; 8
+  aa:	21 f0       	breq	.+8      	; 0xb4 <TWI_READ_BULK+0x26>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+  ac:	84 e9       	ldi	r24, 0x94	; 148
+  ae:	86 bf       	out	0x36, r24	; 54
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_START)
+		{
+			TWI_ERROR();
+			return 0;
+  b0:	80 e0       	ldi	r24, 0x00	; 0
+  b2:	08 95       	ret
+
+		
+
+
+		/****Adresse ****/
+		TWDR=	ICAddr | TW_WRITE;					//Adresse _ peudo write
+  b4:	83 b9       	out	0x03, r24	; 3
+		TWCR=TWCR_SEND;
+  b6:	94 e8       	ldi	r25, 0x84	; 132
+  b8:	96 bf       	out	0x36, r25	; 54
+		while (!(TWCR & (1<<TWINT)))
+  ba:	06 b6       	in	r0, 0x36	; 54
+  bc:	07 fe       	sbrs	r0, 7
+  be:	fd cf       	rjmp	.-6      	; 0xba <TWI_READ_BULK+0x2c>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_MT_SLA_ACK)
+  c0:	91 b1       	in	r25, 0x01	; 1
+  c2:	98 7f       	andi	r25, 0xF8	; 248
+  c4:	98 31       	cpi	r25, 0x18	; 24
+  c6:	21 f0       	breq	.+8      	; 0xd0 <TWI_READ_BULK+0x42>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+  c8:	84 e9       	ldi	r24, 0x94	; 148
+  ca:	86 bf       	out	0x36, r24	; 54
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_MT_SLA_ACK)
+		{
+			TWI_ERROR();
+			return 0;
+  cc:	80 e0       	ldi	r24, 0x00	; 0
+  ce:	08 95       	ret
+		}
+		
+		
+		/****Auswahl Register + auto increment=0****/
+		TWDR=Offset;
+  d0:	63 b9       	out	0x03, r22	; 3
+		TWCR=TWCR_SEND;
+  d2:	94 e8       	ldi	r25, 0x84	; 132
+  d4:	96 bf       	out	0x36, r25	; 54
+		while (!(TWCR & (1<<TWINT)))
+  d6:	06 b6       	in	r0, 0x36	; 54
+  d8:	07 fe       	sbrs	r0, 7
+  da:	fd cf       	rjmp	.-6      	; 0xd6 <TWI_READ_BULK+0x48>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		//Ueberpruefen, ob Daten angekommen sind
+		if (TW_STATUS!=TW_MT_DATA_ACK)
+  dc:	91 b1       	in	r25, 0x01	; 1
+  de:	98 7f       	andi	r25, 0xF8	; 248
+  e0:	98 32       	cpi	r25, 0x28	; 40
+  e2:	21 f0       	breq	.+8      	; 0xec <TWI_READ_BULK+0x5e>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+  e4:	84 e9       	ldi	r24, 0x94	; 148
+  e6:	86 bf       	out	0x36, r24	; 54
+		}
+		//Ueberpruefen, ob Daten angekommen sind
+		if (TW_STATUS!=TW_MT_DATA_ACK)
+		{
+			TWI_ERROR();
+			return 0;
+  e8:	80 e0       	ldi	r24, 0x00	; 0
+  ea:	08 95       	ret
+		}
+		
+		TWCR=TWCR_RESTART;
+  ec:	94 ee       	ldi	r25, 0xE4	; 228
+  ee:	96 bf       	out	0x36, r25	; 54
+		while (!(TWCR & (1<<TWINT)))
+  f0:	06 b6       	in	r0, 0x36	; 54
+  f2:	07 fe       	sbrs	r0, 7
+  f4:	fd cf       	rjmp	.-6      	; 0xf0 <TWI_READ_BULK+0x62>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_REP_START)
+  f6:	91 b1       	in	r25, 0x01	; 1
+  f8:	98 7f       	andi	r25, 0xF8	; 248
+  fa:	90 31       	cpi	r25, 0x10	; 16
+  fc:	21 f0       	breq	.+8      	; 0x106 <TWI_READ_BULK+0x78>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+  fe:	84 e9       	ldi	r24, 0x94	; 148
+ 100:	86 bf       	out	0x36, r24	; 54
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_REP_START)
+		{
+			TWI_ERROR();
+			return 0;
+ 102:	80 e0       	ldi	r24, 0x00	; 0
+ 104:	08 95       	ret
+		}
+		
+		/****Übertragen Wert****/
+		TWDR=	ICAddr | TW_READ;					//Adresse _ peudo write
+ 106:	81 60       	ori	r24, 0x01	; 1
+ 108:	83 b9       	out	0x03, r24	; 3
+		TWCR=TWCR_SEND;//VON THOMAS .. VORHER TWCR_GET
+ 10a:	84 e8       	ldi	r24, 0x84	; 132
+ 10c:	86 bf       	out	0x36, r24	; 54
+		while (!(TWCR & (1<<TWINT)))
+ 10e:	06 b6       	in	r0, 0x36	; 54
+ 110:	07 fe       	sbrs	r0, 7
+ 112:	fd cf       	rjmp	.-6      	; 0x10e <TWI_READ_BULK+0x80>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		//Ueberpruefen, ob Daten angekommen sind
+		if (TW_STATUS!=TW_MR_SLA_ACK)
+ 114:	81 b1       	in	r24, 0x01	; 1
+ 116:	88 7f       	andi	r24, 0xF8	; 248
+ 118:	80 34       	cpi	r24, 0x40	; 64
+ 11a:	41 f4       	brne	.+16     	; 0x12c <TWI_READ_BULK+0x9e>
+			return 0;
+		}
+	
+		uint8_t i = 0;
+		
+		for (i=0;i<Length-1;i++){
+ 11c:	64 2f       	mov	r22, r20
+ 11e:	70 e0       	ldi	r23, 0x00	; 0
+ 120:	61 50       	subi	r22, 0x01	; 1
+ 122:	71 09       	sbc	r23, r1
+ 124:	16 16       	cp	r1, r22
+ 126:	17 06       	cpc	r1, r23
+ 128:	2c f0       	brlt	.+10     	; 0x134 <TWI_READ_BULK+0xa6>
+ 12a:	23 c0       	rjmp	.+70     	; 0x172 <TWI_READ_BULK+0xe4>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+ 12c:	84 e9       	ldi	r24, 0x94	; 148
+ 12e:	86 bf       	out	0x36, r24	; 54
+		}
+		//Ueberpruefen, ob Daten angekommen sind
+		if (TW_STATUS!=TW_MR_SLA_ACK)
+		{
+			TWI_ERROR();
+			return 0;
+ 130:	80 e0       	ldi	r24, 0x00	; 0
+ 132:	08 95       	ret
+		}
+	
+		uint8_t i = 0;
+		
+		for (i=0;i<Length-1;i++){
+ 134:	80 e0       	ldi	r24, 0x00	; 0
+ 136:	90 e0       	ldi	r25, 0x00	; 0
+ 138:	40 e0       	ldi	r20, 0x00	; 0
+		
+			TWCR=TWCR_GET;
+ 13a:	54 ec       	ldi	r21, 0xC4	; 196
+ 13c:	56 bf       	out	0x36, r21	; 54
+			while (!(TWCR & (1<<TWINT)))
+ 13e:	06 b6       	in	r0, 0x36	; 54
+ 140:	07 fe       	sbrs	r0, 7
+ 142:	fd cf       	rjmp	.-6      	; 0x13e <TWI_READ_BULK+0xb0>
+			{
+				//warten bis interupt-flag gesetzt ist
+			}
+			//Ueberpruefen, ob Daten angekommen sind
+			if (TW_STATUS!=TW_MR_DATA_ACK)
+ 144:	31 b1       	in	r19, 0x01	; 1
+ 146:	38 7f       	andi	r19, 0xF8	; 248
+ 148:	30 35       	cpi	r19, 0x50	; 80
+ 14a:	21 f0       	breq	.+8      	; 0x154 <TWI_READ_BULK+0xc6>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+ 14c:	84 e9       	ldi	r24, 0x94	; 148
+ 14e:	86 bf       	out	0x36, r24	; 54
+			}
+			//Ueberpruefen, ob Daten angekommen sind
+			if (TW_STATUS!=TW_MR_DATA_ACK)
+			{
+				TWI_ERROR();
+				return 0;
+ 150:	80 e0       	ldi	r24, 0x00	; 0
+ 152:	08 95       	ret
+			}		
+		
+			(*Readout)[i] = TWDR;
+ 154:	23 b1       	in	r18, 0x03	; 3
+ 156:	df 01       	movw	r26, r30
+ 158:	a8 0f       	add	r26, r24
+ 15a:	b9 1f       	adc	r27, r25
+ 15c:	2c 93       	st	X, r18
+ 15e:	84 e1       	ldi	r24, 0x14	; 20
+			
+			uint8_t j=0;
+			for (j=0;j<20;j++)
+			{
+					__asm__ volatile ("nop");
+ 160:	00 00       	nop
+ 162:	81 50       	subi	r24, 0x01	; 1
+			}		
+		
+			(*Readout)[i] = TWDR;
+			
+			uint8_t j=0;
+			for (j=0;j<20;j++)
+ 164:	e9 f7       	brne	.-6      	; 0x160 <TWI_READ_BULK+0xd2>
+			return 0;
+		}
+	
+		uint8_t i = 0;
+		
+		for (i=0;i<Length-1;i++){
+ 166:	4f 5f       	subi	r20, 0xFF	; 255
+ 168:	84 2f       	mov	r24, r20
+ 16a:	90 e0       	ldi	r25, 0x00	; 0
+ 16c:	86 17       	cp	r24, r22
+ 16e:	97 07       	cpc	r25, r23
+ 170:	2c f3       	brlt	.-54     	; 0x13c <TWI_READ_BULK+0xae>
+			
+			
+		}
+		
+		// ENDE
+		TWCR=TWCR_SEND;
+ 172:	84 e8       	ldi	r24, 0x84	; 132
+ 174:	86 bf       	out	0x36, r24	; 54
+
+		
+		while (!(TWCR & (1<<TWINT)))
+ 176:	06 b6       	in	r0, 0x36	; 54
+ 178:	07 fe       	sbrs	r0, 7
+ 17a:	fd cf       	rjmp	.-6      	; 0x176 <TWI_READ_BULK+0xe8>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+
+		(*Readout)[Length-1] = TWDR;		
+ 17c:	83 b1       	in	r24, 0x03	; 3
+ 17e:	e6 0f       	add	r30, r22
+ 180:	f7 1f       	adc	r31, r23
+ 182:	80 83       	st	Z, r24
+		//STOP
+		TWCR=TWCR_STOP;
+ 184:	84 e9       	ldi	r24, 0x94	; 148
+ 186:	86 bf       	out	0x36, r24	; 54
+
+		return 1;
+ 188:	81 e0       	ldi	r24, 0x01	; 1
+	
+}
+ 18a:	08 95       	ret
+
+0000018c <TWI_WRITE_BULK>:
+
+uint8_t TWI_WRITE_BULK(uint8_t ICAddr, uint8_t Offset, uint8_t Length, uint8_t (*Filldata)[]){
+			
+	//	uint8_t Returnval = 0;
+		
+		TWSR=0;					//prescaler = 1 = (4^0)
+ 18c:	11 b8       	out	0x01, r1	; 1
+		TWBR=TW_Bautrate;
+ 18e:	9c e0       	ldi	r25, 0x0C	; 12
+ 190:	90 b9       	out	0x00, r25	; 0
+		
+		//STOP
+		TWCR=TWCR_STOP;
+ 192:	94 e9       	ldi	r25, 0x94	; 148
+ 194:	96 bf       	out	0x36, r25	; 54
+
+		
+		/****Start ****/
+		TWCR=TWCR_START;
+ 196:	94 ea       	ldi	r25, 0xA4	; 164
+ 198:	96 bf       	out	0x36, r25	; 54
+		while (!(TWCR & (1<<TWINT)))
+ 19a:	06 b6       	in	r0, 0x36	; 54
+ 19c:	07 fe       	sbrs	r0, 7
+ 19e:	fd cf       	rjmp	.-6      	; 0x19a <TWI_WRITE_BULK+0xe>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_START)
+ 1a0:	91 b1       	in	r25, 0x01	; 1
+ 1a2:	98 7f       	andi	r25, 0xF8	; 248
+ 1a4:	98 30       	cpi	r25, 0x08	; 8
+ 1a6:	21 f0       	breq	.+8      	; 0x1b0 <TWI_WRITE_BULK+0x24>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+ 1a8:	84 e9       	ldi	r24, 0x94	; 148
+ 1aa:	86 bf       	out	0x36, r24	; 54
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_START)
+		{
+			TWI_ERROR();
+			return 0;
+ 1ac:	80 e0       	ldi	r24, 0x00	; 0
+ 1ae:	08 95       	ret
+
+		
+
+
+		/****Adresse ****/
+		TWDR=	ICAddr | TW_WRITE;					//Adresse  write
+ 1b0:	83 b9       	out	0x03, r24	; 3
+		TWCR=TWCR_SEND;
+ 1b2:	84 e8       	ldi	r24, 0x84	; 132
+ 1b4:	86 bf       	out	0x36, r24	; 54
+		while (!(TWCR & (1<<TWINT)))
+ 1b6:	06 b6       	in	r0, 0x36	; 54
+ 1b8:	07 fe       	sbrs	r0, 7
+ 1ba:	fd cf       	rjmp	.-6      	; 0x1b6 <TWI_WRITE_BULK+0x2a>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_MT_SLA_ACK)
+ 1bc:	81 b1       	in	r24, 0x01	; 1
+ 1be:	88 7f       	andi	r24, 0xF8	; 248
+ 1c0:	88 31       	cpi	r24, 0x18	; 24
+ 1c2:	21 f0       	breq	.+8      	; 0x1cc <TWI_WRITE_BULK+0x40>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+ 1c4:	84 e9       	ldi	r24, 0x94	; 148
+ 1c6:	86 bf       	out	0x36, r24	; 54
+			//warten bis interupt-flag gesetzt ist
+		}
+		if (TW_STATUS!=TW_MT_SLA_ACK)
+		{
+			TWI_ERROR();
+			return 0;
+ 1c8:	80 e0       	ldi	r24, 0x00	; 0
+ 1ca:	08 95       	ret
+		}
+		
+		
+		/****Auswahl Register + auto increment=0****/
+		TWDR=Offset;
+ 1cc:	63 b9       	out	0x03, r22	; 3
+		TWCR=TWCR_SEND;
+ 1ce:	84 e8       	ldi	r24, 0x84	; 132
+ 1d0:	86 bf       	out	0x36, r24	; 54
+		while (!(TWCR & (1<<TWINT)))
+ 1d2:	06 b6       	in	r0, 0x36	; 54
+ 1d4:	07 fe       	sbrs	r0, 7
+ 1d6:	fd cf       	rjmp	.-6      	; 0x1d2 <TWI_WRITE_BULK+0x46>
+		{
+			//warten bis interupt-flag gesetzt ist
+		}
+		//Ueberpruefen, ob Daten angekommen sind
+		if (TW_STATUS!=TW_MT_DATA_ACK)
+ 1d8:	81 b1       	in	r24, 0x01	; 1
+ 1da:	88 7f       	andi	r24, 0xF8	; 248
+ 1dc:	88 32       	cpi	r24, 0x28	; 40
+ 1de:	19 f4       	brne	.+6      	; 0x1e6 <TWI_WRITE_BULK+0x5a>
+		}
+		
+		
+		uint8_t i = 0;
+		
+		for (i=0;i<Length;i++){
+ 1e0:	41 11       	cpse	r20, r1
+ 1e2:	05 c0       	rjmp	.+10     	; 0x1ee <TWI_WRITE_BULK+0x62>
+ 1e4:	1d c0       	rjmp	.+58     	; 0x220 <__EEPROM_REGION_LENGTH__+0x20>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+ 1e6:	84 e9       	ldi	r24, 0x94	; 148
+ 1e8:	86 bf       	out	0x36, r24	; 54
+		}
+		//Ueberpruefen, ob Daten angekommen sind
+		if (TW_STATUS!=TW_MT_DATA_ACK)
+		{
+			TWI_ERROR();
+			return 0;
+ 1ea:	80 e0       	ldi	r24, 0x00	; 0
+ 1ec:	08 95       	ret
+ 1ee:	f9 01       	movw	r30, r18
+ 1f0:	41 50       	subi	r20, 0x01	; 1
+ 1f2:	84 2f       	mov	r24, r20
+ 1f4:	90 e0       	ldi	r25, 0x00	; 0
+ 1f6:	01 96       	adiw	r24, 0x01	; 1
+ 1f8:	28 0f       	add	r18, r24
+ 1fa:	39 1f       	adc	r19, r25
+		uint8_t i = 0;
+		
+		for (i=0;i<Length;i++){
+			/****Übertragen Wert****/
+			TWDR = (*Filldata)[i];
+			TWCR=TWCR_SEND;
+ 1fc:	94 e8       	ldi	r25, 0x84	; 132
+		
+		uint8_t i = 0;
+		
+		for (i=0;i<Length;i++){
+			/****Übertragen Wert****/
+			TWDR = (*Filldata)[i];
+ 1fe:	81 91       	ld	r24, Z+
+ 200:	83 b9       	out	0x03, r24	; 3
+			TWCR=TWCR_SEND;
+ 202:	96 bf       	out	0x36, r25	; 54
+			while (!(TWCR & (1<<TWINT)))
+ 204:	06 b6       	in	r0, 0x36	; 54
+ 206:	07 fe       	sbrs	r0, 7
+ 208:	fd cf       	rjmp	.-6      	; 0x204 <__EEPROM_REGION_LENGTH__+0x4>
+			{
+				//warten bis interupt-flag gesetzt ist
+			}
+			//Ueberpruefen, ob Daten angekommen sind
+			if (TW_STATUS!=TW_MT_DATA_ACK)
+ 20a:	81 b1       	in	r24, 0x01	; 1
+ 20c:	88 7f       	andi	r24, 0xF8	; 248
+ 20e:	88 32       	cpi	r24, 0x28	; 40
+ 210:	21 f0       	breq	.+8      	; 0x21a <__EEPROM_REGION_LENGTH__+0x1a>
+		return 0;
+}
+
+void TWI_ERROR(void){
+	
+		TWCR=TWCR_STOP;
+ 212:	84 e9       	ldi	r24, 0x94	; 148
+ 214:	86 bf       	out	0x36, r24	; 54
+			}
+			//Ueberpruefen, ob Daten angekommen sind
+			if (TW_STATUS!=TW_MT_DATA_ACK)
+			{
+				TWI_ERROR();
+				return 0;
+ 216:	80 e0       	ldi	r24, 0x00	; 0
+ 218:	08 95       	ret
+		}
+		
+		
+		uint8_t i = 0;
+		
+		for (i=0;i<Length;i++){
+ 21a:	e2 17       	cp	r30, r18
+ 21c:	f3 07       	cpc	r31, r19
+ 21e:	79 f7       	brne	.-34     	; 0x1fe <TWI_WRITE_BULK+0x72>
+			
+		}
+		
+	
+		//STOP
+		TWCR=TWCR_STOP;
+ 220:	84 e9       	ldi	r24, 0x94	; 148
+ 222:	86 bf       	out	0x36, r24	; 54
+
+		return 1;
+ 224:	81 e0       	ldi	r24, 0x01	; 1
+	
+	
+	
+		return 0;
+}
+ 226:	08 95       	ret
+
+00000228 <set_pin_inv>:
+//}
+
+
+void set_pin_inv(uint8_t pinnr){
+	//inverted cos of 74HC1G14 inverter
+	switch(pinnr){
+ 228:	90 e0       	ldi	r25, 0x00	; 0
+ 22a:	88 30       	cpi	r24, 0x08	; 8
+ 22c:	91 05       	cpc	r25, r1
+ 22e:	98 f4       	brcc	.+38     	; 0x256 <set_pin_inv+0x2e>
+ 230:	fc 01       	movw	r30, r24
+ 232:	ed 5e       	subi	r30, 0xED	; 237
+ 234:	ff 4f       	sbci	r31, 0xFF	; 255
+ 236:	09 94       	ijmp
+		case 0: PORTB &= 0xFE;
+ 238:	c0 98       	cbi	0x18, 0	; 24
+		break;
+ 23a:	08 95       	ret
+		case 1: PORTD &= 0xFD;
+ 23c:	91 98       	cbi	0x12, 1	; 18
+		break;
+ 23e:	08 95       	ret
+		case 2: PORTD &= 0xFB;
+ 240:	92 98       	cbi	0x12, 2	; 18
+		break;
+ 242:	08 95       	ret
+		case 3: PORTD &= 0xF7;
+ 244:	93 98       	cbi	0x12, 3	; 18
+		break;
+ 246:	08 95       	ret
+		case 4: PORTD &= 0xEF;
+ 248:	94 98       	cbi	0x12, 4	; 18
+		break;
+ 24a:	08 95       	ret
+		case 5: PORTD &= 0xDF;
+ 24c:	95 98       	cbi	0x12, 5	; 18
+		break;
+ 24e:	08 95       	ret
+		case 6: PORTD &= 0xBF;
+ 250:	96 98       	cbi	0x12, 6	; 18
+		break;
+ 252:	08 95       	ret
+		case 7: PORTD &= 0x7F;
+ 254:	97 98       	cbi	0x12, 7	; 18
+ 256:	08 95       	ret
+
+00000258 <clear_pin_inv>:
+	
+	return;
+}
+
+void clear_pin_inv(uint8_t pinnr){
+	switch(pinnr){
+ 258:	90 e0       	ldi	r25, 0x00	; 0
+ 25a:	88 30       	cpi	r24, 0x08	; 8
+ 25c:	91 05       	cpc	r25, r1
+ 25e:	98 f4       	brcc	.+38     	; 0x286 <clear_pin_inv+0x2e>
+ 260:	fc 01       	movw	r30, r24
+ 262:	e5 5e       	subi	r30, 0xE5	; 229
+ 264:	ff 4f       	sbci	r31, 0xFF	; 255
+ 266:	09 94       	ijmp
+		case 0: PORTB |= 0x01;
+ 268:	c0 9a       	sbi	0x18, 0	; 24
+		break;
+ 26a:	08 95       	ret
+		case 1: PORTD |= 0x02;
+ 26c:	91 9a       	sbi	0x12, 1	; 18
+		break;
+ 26e:	08 95       	ret
+		case 2: PORTD |= 0x04;
+ 270:	92 9a       	sbi	0x12, 2	; 18
+		break;
+ 272:	08 95       	ret
+		case 3: PORTD |= 0x08;
+ 274:	93 9a       	sbi	0x12, 3	; 18
+		break;
+ 276:	08 95       	ret
+		case 4: PORTD |= 0x10;
+ 278:	94 9a       	sbi	0x12, 4	; 18
+		break;
+ 27a:	08 95       	ret
+		case 5: PORTD |= 0x20;
+ 27c:	95 9a       	sbi	0x12, 5	; 18
+		break;
+ 27e:	08 95       	ret
+		case 6: PORTD |= 0x40;
+ 280:	96 9a       	sbi	0x12, 6	; 18
+		break;
+ 282:	08 95       	ret
+		case 7: PORTD |= 0x80;
+ 284:	97 9a       	sbi	0x12, 7	; 18
+ 286:	08 95       	ret
+
+00000288 <set_default>:
+
+/************************************************************************/
+
+void set_default(void){
+	//MIDI
+	midi_channel = 9;
+ 288:	89 e0       	ldi	r24, 0x09	; 9
+ 28a:	80 93 67 00 	sts	0x0067, r24	; 0x800067 <midi_channel>
+	module_mode = MODE_VELOCITY;
+ 28e:	81 e0       	ldi	r24, 0x01	; 1
+ 290:	80 93 66 00 	sts	0x0066, r24	; 0x800066 <module_mode>
+	memcpy(&midi_note_map,&midi_note_map_default,8);
+ 294:	88 e0       	ldi	r24, 0x08	; 8
+ 296:	e8 e6       	ldi	r30, 0x68	; 104
+ 298:	f0 e0       	ldi	r31, 0x00	; 0
+ 29a:	a0 e7       	ldi	r26, 0x70	; 112
+ 29c:	b0 e0       	ldi	r27, 0x00	; 0
+ 29e:	01 90       	ld	r0, Z+
+ 2a0:	0d 92       	st	X+, r0
+ 2a2:	8a 95       	dec	r24
+ 2a4:	e1 f7       	brne	.-8      	; 0x29e <set_default+0x16>
+	//presets.reset_invert = DISABLE;
+	//presets.velocity_mute = DISABLE;
+	//presets.midi_conv_en = ENABLE;
+	
+	//SAVE TO EEPROM
+	do {} while (!eeprom_is_ready());
+ 2a6:	e1 99       	sbic	0x1c, 1	; 28
+ 2a8:	fe cf       	rjmp	.-4      	; 0x2a6 <set_default+0x1e>
+	//save Channel
+	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
+	eeprom_write_byte(EEPROM_CHANNEL_ADDR,midi_channel);
+ 2aa:	69 e0       	ldi	r22, 0x09	; 9
+ 2ac:	80 e0       	ldi	r24, 0x00	; 0
+ 2ae:	91 e0       	ldi	r25, 0x01	; 1
+ 2b0:	3e d4       	rcall	.+2172   	; 0xb2e <eeprom_write_byte>
+	
+	do {} while (!eeprom_is_ready());/*				SET DEFAULTS                                            */
+ 2b2:	e1 99       	sbic	0x1c, 1	; 28
+ 2b4:	fe cf       	rjmp	.-4      	; 0x2b2 <set_default+0x2a>
+/************************************************************************/
+
+
+	//load map
+	//	eeprom_read_block(&midi_note_map,EEPROM_MAP_ADDR,8);
+	eeprom_write_block(&midi_note_map,EEPROM_MAP_ADDR,8);
+ 2b6:	48 e0       	ldi	r20, 0x08	; 8
+ 2b8:	50 e0       	ldi	r21, 0x00	; 0
+ 2ba:	61 e0       	ldi	r22, 0x01	; 1
+ 2bc:	71 e0       	ldi	r23, 0x01	; 1
+ 2be:	80 e7       	ldi	r24, 0x70	; 112
+ 2c0:	90 e0       	ldi	r25, 0x00	; 0
+ 2c2:	2c d4       	rcall	.+2136   	; 0xb1c <eeprom_write_block>
+	
+	//SAVE TO EEPROM
+	do {} while (!eeprom_is_ready());
+ 2c4:	e1 99       	sbic	0x1c, 1	; 28
+ 2c6:	fe cf       	rjmp	.-4      	; 0x2c4 <set_default+0x3c>
+	//save Channel
+	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
+	eeprom_write_byte(EEPROM_MODE_ADDR,module_mode);	
+ 2c8:	60 91 66 00 	lds	r22, 0x0066	; 0x800066 <module_mode>
+ 2cc:	80 e1       	ldi	r24, 0x10	; 16
+ 2ce:	91 e0       	ldi	r25, 0x01	; 1
+ 2d0:	2e d4       	rcall	.+2140   	; 0xb2e <eeprom_write_byte>
+ 2d2:	08 95       	ret
+
+000002d4 <set_velocity>:
+
+void set_velocity(uint8_t ch, uint8_t velo){
+	
+	velo = velo & 0x7F; 
+	
+	max5825_set_load_channel((ch&0x0F),velocity_lookup[velo]);
+ 2d4:	6f 77       	andi	r22, 0x7F	; 127
+ 2d6:	e6 2f       	mov	r30, r22
+ 2d8:	f0 e0       	ldi	r31, 0x00	; 0
+ 2da:	ee 0f       	add	r30, r30
+ 2dc:	ff 1f       	adc	r31, r31
+ 2de:	e8 58       	subi	r30, 0x88	; 136
+ 2e0:	ff 4f       	sbci	r31, 0xFF	; 255
+ 2e2:	60 81       	ld	r22, Z
+ 2e4:	71 81       	ldd	r23, Z+1	; 0x01
+ 2e6:	8f 70       	andi	r24, 0x0F	; 15
+ 2e8:	eb d3       	rcall	.+2006   	; 0xac0 <max5825_set_load_channel>
+ 2ea:	08 95       	ret
+
+000002ec <__vector_11>:
+}
+
+
+/* MIDI RECEIVER */
+ISR(USART_RXC_vect)
+{
+ 2ec:	1f 92       	push	r1
+ 2ee:	0f 92       	push	r0
+ 2f0:	0f b6       	in	r0, 0x3f	; 63
+ 2f2:	0f 92       	push	r0
+ 2f4:	11 24       	eor	r1, r1
+ 2f6:	cf 92       	push	r12
+ 2f8:	df 92       	push	r13
+ 2fa:	ef 92       	push	r14
+ 2fc:	ff 92       	push	r15
+ 2fe:	0f 93       	push	r16
+ 300:	1f 93       	push	r17
+ 302:	2f 93       	push	r18
+ 304:	3f 93       	push	r19
+ 306:	4f 93       	push	r20
+ 308:	5f 93       	push	r21
+ 30a:	6f 93       	push	r22
+ 30c:	7f 93       	push	r23
+ 30e:	8f 93       	push	r24
+ 310:	9f 93       	push	r25
+ 312:	af 93       	push	r26
+ 314:	bf 93       	push	r27
+ 316:	cf 93       	push	r28
+ 318:	df 93       	push	r29
+ 31a:	ef 93       	push	r30
+ 31c:	ff 93       	push	r31
+	uint8_t uart_data;
+	uart_data = UDR;
+ 31e:	8c b1       	in	r24, 0x0c	; 12
+	
+	
+	//set_LED(ENABLE);
+	
+	if ((uart_data>>MIDI_STATUS_bit)&1)
+ 320:	88 23       	and	r24, r24
+ 322:	04 f5       	brge	.+64     	; 0x364 <__vector_11+0x78>
+	{
+		if((uart_data & 0xF8) != 0xF8)
+ 324:	98 2f       	mov	r25, r24
+ 326:	98 7f       	andi	r25, 0xF8	; 248
+ 328:	98 3f       	cpi	r25, 0xF8	; 248
+ 32a:	11 f0       	breq	.+4      	; 0x330 <__vector_11+0x44>
+			midi_buff_allowed = 0;		//reset running status only if not real time data
+ 32c:	10 92 8b 01 	sts	0x018B, r1	; 0x80018b <midi_buff_allowed>
+		//if (uart_data == MIDI_STOP)
+		//midi_clock_run = 0;
+		//if (uart_data == MIDI_CONT)
+		//midi_clock_run = 1;
+		//
+		if (((uart_data&0xE0) == MIDI_NOTE_OFF)){ //receives note ons too: &E0 !!
+ 330:	98 2f       	mov	r25, r24
+ 332:	90 7e       	andi	r25, 0xE0	; 224
+ 334:	90 38       	cpi	r25, 0x80	; 128
+ 336:	41 f4       	brne	.+16     	; 0x348 <__vector_11+0x5c>
+			midi_buff[0] = uart_data;
+ 338:	80 93 8d 01 	sts	0x018D, r24	; 0x80018d <midi_buff>
+			midi_buff_point = 1;
+ 33c:	91 e0       	ldi	r25, 0x01	; 1
+ 33e:	90 93 8c 01 	sts	0x018C, r25	; 0x80018c <midi_buff_point>
+			midi_buff_allowed = 2;
+ 342:	92 e0       	ldi	r25, 0x02	; 2
+ 344:	90 93 8b 01 	sts	0x018B, r25	; 0x80018b <midi_buff_allowed>
+			//set_LED(ENABLE);
+		}
+		if ((uart_data&0xF0) == MIDI_CC){
+ 348:	98 2f       	mov	r25, r24
+ 34a:	90 7f       	andi	r25, 0xF0	; 240
+ 34c:	90 3b       	cpi	r25, 0xB0	; 176
+ 34e:	09 f0       	breq	.+2      	; 0x352 <__vector_11+0x66>
+ 350:	e0 c0       	rjmp	.+448    	; 0x512 <__stack+0xb3>
+			midi_buff[0] = uart_data;
+ 352:	80 93 8d 01 	sts	0x018D, r24	; 0x80018d <midi_buff>
+			midi_buff_point = 1;
+ 356:	81 e0       	ldi	r24, 0x01	; 1
+ 358:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <midi_buff_point>
+			midi_buff_allowed = 2;
+ 35c:	82 e0       	ldi	r24, 0x02	; 2
+ 35e:	80 93 8b 01 	sts	0x018B, r24	; 0x80018b <midi_buff_allowed>
+ 362:	d7 c0       	rjmp	.+430    	; 0x512 <__stack+0xb3>
+		//
+		
+		
+		//}
+		
+		} else if (midi_buff_allowed > 0) {
+ 364:	90 91 8b 01 	lds	r25, 0x018B	; 0x80018b <midi_buff_allowed>
+ 368:	99 23       	and	r25, r25
+ 36a:	09 f4       	brne	.+2      	; 0x36e <__vector_11+0x82>
+ 36c:	d2 c0       	rjmp	.+420    	; 0x512 <__stack+0xb3>
+		//receive bytes of instruction if allowed
+		midi_buff[midi_buff_point] = uart_data;
+ 36e:	90 91 8c 01 	lds	r25, 0x018C	; 0x80018c <midi_buff_point>
+ 372:	e9 2f       	mov	r30, r25
+ 374:	f0 e0       	ldi	r31, 0x00	; 0
+ 376:	e3 57       	subi	r30, 0x73	; 115
+ 378:	fe 4f       	sbci	r31, 0xFE	; 254
+ 37a:	80 83       	st	Z, r24
+		midi_buff_point++;
+ 37c:	9f 5f       	subi	r25, 0xFF	; 255
+		
+		/************************************************************************/
+		/*                    MIDI Buffer translate                             */
+		/************************************************************************/
+		
+		if ((midi_buff_point == 3)) //3byte min for whole note message rx
+ 37e:	93 30       	cpi	r25, 0x03	; 3
+ 380:	19 f0       	breq	.+6      	; 0x388 <__vector_11+0x9c>
+		//}
+		
+		} else if (midi_buff_allowed > 0) {
+		//receive bytes of instruction if allowed
+		midi_buff[midi_buff_point] = uart_data;
+		midi_buff_point++;
+ 382:	90 93 8c 01 	sts	0x018C, r25	; 0x80018c <midi_buff_point>
+ 386:	c5 c0       	rjmp	.+394    	; 0x512 <__stack+0xb3>
+		/*                    MIDI Buffer translate                             */
+		/************************************************************************/
+		
+		if ((midi_buff_point == 3)) //3byte min for whole note message rx
+		{
+			midi_buff_point = 1;
+ 388:	81 e0       	ldi	r24, 0x01	; 1
+ 38a:	80 93 8c 01 	sts	0x018C, r24	; 0x80018c <midi_buff_point>
+
+			
+			//LEARN MODE ONLY:
+			if ((midi_learn_mode) && (midi_learn_current<8) && ((midi_buff[0]&0xF0)==MIDI_NOTE_ON)){//learn map from pressed button and midi RX		
+ 38e:	80 91 8a 01 	lds	r24, 0x018A	; 0x80018a <midi_learn_mode>
+ 392:	88 23       	and	r24, r24
+ 394:	09 f4       	brne	.+2      	; 0x398 <__vector_11+0xac>
+ 396:	b4 c0       	rjmp	.+360    	; 0x500 <__stack+0xa1>
+ 398:	80 91 89 01 	lds	r24, 0x0189	; 0x800189 <midi_learn_current>
+ 39c:	88 30       	cpi	r24, 0x08	; 8
+ 39e:	08 f0       	brcs	.+2      	; 0x3a2 <__vector_11+0xb6>
+ 3a0:	b8 c0       	rjmp	.+368    	; 0x512 <__stack+0xb3>
+ 3a2:	90 91 8d 01 	lds	r25, 0x018D	; 0x80018d <midi_buff>
+ 3a6:	29 2f       	mov	r18, r25
+ 3a8:	20 7f       	andi	r18, 0xF0	; 240
+ 3aa:	20 39       	cpi	r18, 0x90	; 144
+ 3ac:	09 f0       	breq	.+2      	; 0x3b0 <__vector_11+0xc4>
+ 3ae:	b1 c0       	rjmp	.+354    	; 0x512 <__stack+0xb3>
+ 3b0:	9f 70       	andi	r25, 0x0F	; 15
+				
+				if (((midi_buff[0]&0x0F) != midi_channel)&&(midi_learn_current==0))
+ 3b2:	20 91 67 00 	lds	r18, 0x0067	; 0x800067 <midi_channel>
+ 3b6:	92 17       	cp	r25, r18
+ 3b8:	09 f4       	brne	.+2      	; 0x3bc <__vector_11+0xd0>
+ 3ba:	9d c0       	rjmp	.+314    	; 0x4f6 <__stack+0x97>
+ 3bc:	81 11       	cpse	r24, r1
+ 3be:	a9 c0       	rjmp	.+338    	; 0x512 <__stack+0xb3>
+					midi_channel = (midi_buff[0]&0x0F); //IF CHANNEL 1 SELECTED ENABLE MIDI CHANNEL OVERRIDE
+ 3c0:	90 93 67 00 	sts	0x0067, r25	; 0x800067 <midi_channel>
+ 3c4:	98 c0       	rjmp	.+304    	; 0x4f6 <__stack+0x97>
+				
+				if (((midi_buff[0]&0x0F) == midi_channel) && (midi_buff[2] != 0)){
+					//ACTUALLY LEARN MAP FOR SELECTED CHANNEL HERE:
+					midi_note_map[midi_learn_current] = midi_buff[1];
+ 3c6:	e8 2f       	mov	r30, r24
+ 3c8:	f0 e0       	ldi	r31, 0x00	; 0
+ 3ca:	e0 59       	subi	r30, 0x90	; 144
+ 3cc:	ff 4f       	sbci	r31, 0xFF	; 255
+ 3ce:	cd e8       	ldi	r28, 0x8D	; 141
+ 3d0:	d1 e0       	ldi	r29, 0x01	; 1
+ 3d2:	99 81       	ldd	r25, Y+1	; 0x01
+ 3d4:	90 83       	st	Z, r25
+		
+					
+					//SET GATE ON CHANNEL TO SHOW STATUS
+					(* set_pin_ptr)(midi_learn_current);					
+ 3d6:	e0 91 64 00 	lds	r30, 0x0064	; 0x800064 <set_pin_ptr>
+ 3da:	f0 91 65 00 	lds	r31, 0x0065	; 0x800065 <set_pin_ptr+0x1>
+ 3de:	09 95       	icall
+					//if(midi_learn_current == 0)
+						//PORTB &= 0xFE;//inverted cos of 74HC1G14 inverter 
+					//else
+						//PORTD &= 0xFF^(1 << midi_learn_current);//inverted cos of 74HC1G14 inverter 
+		
+					midi_learn_current++; //next channel	
+ 3e0:	80 91 89 01 	lds	r24, 0x0189	; 0x800189 <midi_learn_current>
+ 3e4:	8f 5f       	subi	r24, 0xFF	; 255
+ 3e6:	80 93 89 01 	sts	0x0189, r24	; 0x800189 <midi_learn_current>
+
+			}
+			
+			
+			//BUFFER TRANSLATE
+			if (((midi_buff[0]&0x0F) == midi_channel) && !(midi_learn_mode))
+ 3ea:	88 81       	ld	r24, Y
+ 3ec:	28 2f       	mov	r18, r24
+ 3ee:	2f 70       	andi	r18, 0x0F	; 15
+ 3f0:	90 91 67 00 	lds	r25, 0x0067	; 0x800067 <midi_channel>
+ 3f4:	29 13       	cpse	r18, r25
+ 3f6:	8d c0       	rjmp	.+282    	; 0x512 <__stack+0xb3>
+ 3f8:	90 91 8a 01 	lds	r25, 0x018A	; 0x80018a <midi_learn_mode>
+ 3fc:	91 11       	cpse	r25, r1
+ 3fe:	89 c0       	rjmp	.+274    	; 0x512 <__stack+0xb3>
+			{
+				uint8_t i = 0;
+				
+				
+				if(((midi_buff[0]&0xF0) == MIDI_NOTE_ON)||((midi_buff[0]&0xF0) == MIDI_NOTE_OFF)){
+ 400:	80 7e       	andi	r24, 0xE0	; 224
+ 402:	80 38       	cpi	r24, 0x80	; 128
+ 404:	c1 f5       	brne	.+112    	; 0x476 <__stack+0x17>
+ 406:	0f 2e       	mov	r0, r31
+ 408:	f0 e7       	ldi	r31, 0x70	; 112
+ 40a:	ef 2e       	mov	r14, r31
+ 40c:	f0 e0       	ldi	r31, 0x00	; 0
+ 40e:	ff 2e       	mov	r15, r31
+ 410:	f0 2d       	mov	r31, r0
+ 412:	0d e7       	ldi	r16, 0x7D	; 125
+ 414:	11 e0       	ldi	r17, 0x01	; 1
+ 416:	c0 e0       	ldi	r28, 0x00	; 0
+					for (i=0;i<8;i++){
+						if(midi_buff[1]==midi_note_map[i]){
+ 418:	0f 2e       	mov	r0, r31
+ 41a:	fd e8       	ldi	r31, 0x8D	; 141
+ 41c:	cf 2e       	mov	r12, r31
+ 41e:	f1 e0       	ldi	r31, 0x01	; 1
+ 420:	df 2e       	mov	r13, r31
+ 422:	f0 2d       	mov	r31, r0
+							if (((midi_buff[0]&MIDI_NOTE_ON)==MIDI_NOTE_ON) && (midi_buff[2] != 0)){//&&(midi_buff[2] != 0))
+								if(module_mode==MODE_VELOCITY)
+									set_velocity(i,midi_buff[2]); 
+								(* set_pin_ptr)(i);
+								pulse_timer[i] = 10;
+ 424:	da e0       	ldi	r29, 0x0A	; 10
+				uint8_t i = 0;
+				
+				
+				if(((midi_buff[0]&0xF0) == MIDI_NOTE_ON)||((midi_buff[0]&0xF0) == MIDI_NOTE_OFF)){
+					for (i=0;i<8;i++){
+						if(midi_buff[1]==midi_note_map[i]){
+ 426:	f7 01       	movw	r30, r14
+ 428:	81 91       	ld	r24, Z+
+ 42a:	7f 01       	movw	r14, r30
+ 42c:	f6 01       	movw	r30, r12
+ 42e:	91 81       	ldd	r25, Z+1	; 0x01
+ 430:	98 13       	cpse	r25, r24
+ 432:	1c c0       	rjmp	.+56     	; 0x46c <__stack+0xd>
+							if (((midi_buff[0]&MIDI_NOTE_ON)==MIDI_NOTE_ON) && (midi_buff[2] != 0)){//&&(midi_buff[2] != 0))
+ 434:	80 81       	ld	r24, Z
+ 436:	80 79       	andi	r24, 0x90	; 144
+ 438:	80 39       	cpi	r24, 0x90	; 144
+ 43a:	91 f4       	brne	.+36     	; 0x460 <__stack+0x1>
+ 43c:	62 81       	ldd	r22, Z+2	; 0x02
+ 43e:	66 23       	and	r22, r22
+ 440:	79 f0       	breq	.+30     	; 0x460 <__stack+0x1>
+								if(module_mode==MODE_VELOCITY)
+ 442:	80 91 66 00 	lds	r24, 0x0066	; 0x800066 <module_mode>
+ 446:	81 30       	cpi	r24, 0x01	; 1
+ 448:	11 f4       	brne	.+4      	; 0x44e <__DATA_REGION_LENGTH__+0x4e>
+									set_velocity(i,midi_buff[2]); 
+ 44a:	8c 2f       	mov	r24, r28
+ 44c:	43 df       	rcall	.-378    	; 0x2d4 <set_velocity>
+								(* set_pin_ptr)(i);
+ 44e:	e0 91 64 00 	lds	r30, 0x0064	; 0x800064 <set_pin_ptr>
+ 452:	f0 91 65 00 	lds	r31, 0x0065	; 0x800065 <set_pin_ptr+0x1>
+ 456:	8c 2f       	mov	r24, r28
+ 458:	09 95       	icall
+								pulse_timer[i] = 10;
+ 45a:	f8 01       	movw	r30, r16
+ 45c:	d0 83       	st	Z, r29
+ 45e:	06 c0       	rjmp	.+12     	; 0x46c <__stack+0xd>
+							}else
+							(*clear_pin_ptr)(i);
+ 460:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 464:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 468:	8c 2f       	mov	r24, r28
+ 46a:	09 95       	icall
+			{
+				uint8_t i = 0;
+				
+				
+				if(((midi_buff[0]&0xF0) == MIDI_NOTE_ON)||((midi_buff[0]&0xF0) == MIDI_NOTE_OFF)){
+					for (i=0;i<8;i++){
+ 46c:	cf 5f       	subi	r28, 0xFF	; 255
+ 46e:	0f 5f       	subi	r16, 0xFF	; 255
+ 470:	1f 4f       	sbci	r17, 0xFF	; 255
+ 472:	c8 30       	cpi	r28, 0x08	; 8
+ 474:	c1 f6       	brne	.-80     	; 0x426 <__DATA_REGION_LENGTH__+0x26>
+							(*clear_pin_ptr)(i);
+						}
+					}
+				}//NOTE ON OR NOTE OFF
+				 
+				if (((midi_buff[0]&0xF0) == MIDI_CC)&&(module_mode==MODE_CC)){
+ 476:	80 91 8d 01 	lds	r24, 0x018D	; 0x80018d <midi_buff>
+ 47a:	80 7f       	andi	r24, 0xF0	; 240
+ 47c:	80 3b       	cpi	r24, 0xB0	; 176
+ 47e:	09 f0       	breq	.+2      	; 0x482 <__stack+0x23>
+ 480:	48 c0       	rjmp	.+144    	; 0x512 <__stack+0xb3>
+ 482:	80 91 66 00 	lds	r24, 0x0066	; 0x800066 <module_mode>
+ 486:	82 30       	cpi	r24, 0x02	; 2
+ 488:	09 f0       	breq	.+2      	; 0x48c <__stack+0x2d>
+ 48a:	43 c0       	rjmp	.+134    	; 0x512 <__stack+0xb3>
+					uint8_t controller = 0;
+					controller = midi_buff[1];
+										
+					switch(controller){
+ 48c:	e0 91 8e 01 	lds	r30, 0x018E	; 0x80018e <midi_buff+0x1>
+ 490:	8e 2f       	mov	r24, r30
+ 492:	90 e0       	ldi	r25, 0x00	; 0
+ 494:	fc 01       	movw	r30, r24
+ 496:	e5 54       	subi	r30, 0x45	; 69
+ 498:	f1 09       	sbc	r31, r1
+ 49a:	e8 30       	cpi	r30, 0x08	; 8
+ 49c:	f1 05       	cpc	r31, r1
+ 49e:	c8 f5       	brcc	.+114    	; 0x512 <__stack+0xb3>
+ 4a0:	ed 5d       	subi	r30, 0xDD	; 221
+ 4a2:	ff 4f       	sbci	r31, 0xFF	; 255
+ 4a4:	09 94       	ijmp
+						case 69: set_velocity(0,midi_buff[2]); break;
+ 4a6:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4aa:	80 e0       	ldi	r24, 0x00	; 0
+ 4ac:	13 df       	rcall	.-474    	; 0x2d4 <set_velocity>
+ 4ae:	31 c0       	rjmp	.+98     	; 0x512 <__stack+0xb3>
+						case 70: set_velocity(1,midi_buff[2]); break;
+ 4b0:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4b4:	81 e0       	ldi	r24, 0x01	; 1
+ 4b6:	0e df       	rcall	.-484    	; 0x2d4 <set_velocity>
+ 4b8:	2c c0       	rjmp	.+88     	; 0x512 <__stack+0xb3>
+						case 71: set_velocity(2,midi_buff[2]); break;
+ 4ba:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4be:	82 e0       	ldi	r24, 0x02	; 2
+ 4c0:	09 df       	rcall	.-494    	; 0x2d4 <set_velocity>
+ 4c2:	27 c0       	rjmp	.+78     	; 0x512 <__stack+0xb3>
+						case 72: set_velocity(3,midi_buff[2]); break;
+ 4c4:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4c8:	83 e0       	ldi	r24, 0x03	; 3
+ 4ca:	04 df       	rcall	.-504    	; 0x2d4 <set_velocity>
+ 4cc:	22 c0       	rjmp	.+68     	; 0x512 <__stack+0xb3>
+						case 73: set_velocity(4,midi_buff[2]); break;
+ 4ce:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4d2:	84 e0       	ldi	r24, 0x04	; 4
+ 4d4:	ff de       	rcall	.-514    	; 0x2d4 <set_velocity>
+ 4d6:	1d c0       	rjmp	.+58     	; 0x512 <__stack+0xb3>
+						case 74: set_velocity(5,midi_buff[2]); break;
+ 4d8:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4dc:	85 e0       	ldi	r24, 0x05	; 5
+ 4de:	fa de       	rcall	.-524    	; 0x2d4 <set_velocity>
+ 4e0:	18 c0       	rjmp	.+48     	; 0x512 <__stack+0xb3>
+						case 75: set_velocity(6,midi_buff[2]); break;
+ 4e2:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4e6:	86 e0       	ldi	r24, 0x06	; 6
+ 4e8:	f5 de       	rcall	.-534    	; 0x2d4 <set_velocity>
+ 4ea:	13 c0       	rjmp	.+38     	; 0x512 <__stack+0xb3>
+						case 76: set_velocity(7,midi_buff[2]); break;
+ 4ec:	60 91 8f 01 	lds	r22, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4f0:	87 e0       	ldi	r24, 0x07	; 7
+ 4f2:	f0 de       	rcall	.-544    	; 0x2d4 <set_velocity>
+					
+				}//END CC
+			}
+		}
+	}
+} //end ISR
+ 4f4:	0e c0       	rjmp	.+28     	; 0x512 <__stack+0xb3>
+			if ((midi_learn_mode) && (midi_learn_current<8) && ((midi_buff[0]&0xF0)==MIDI_NOTE_ON)){//learn map from pressed button and midi RX		
+				
+				if (((midi_buff[0]&0x0F) != midi_channel)&&(midi_learn_current==0))
+					midi_channel = (midi_buff[0]&0x0F); //IF CHANNEL 1 SELECTED ENABLE MIDI CHANNEL OVERRIDE
+				
+				if (((midi_buff[0]&0x0F) == midi_channel) && (midi_buff[2] != 0)){
+ 4f6:	90 91 8f 01 	lds	r25, 0x018F	; 0x80018f <midi_buff+0x2>
+ 4fa:	99 23       	and	r25, r25
+ 4fc:	51 f0       	breq	.+20     	; 0x512 <__stack+0xb3>
+ 4fe:	63 cf       	rjmp	.-314    	; 0x3c6 <__vector_11+0xda>
+
+			}
+			
+			
+			//BUFFER TRANSLATE
+			if (((midi_buff[0]&0x0F) == midi_channel) && !(midi_learn_mode))
+ 500:	80 91 8d 01 	lds	r24, 0x018D	; 0x80018d <midi_buff>
+ 504:	28 2f       	mov	r18, r24
+ 506:	2f 70       	andi	r18, 0x0F	; 15
+ 508:	90 91 67 00 	lds	r25, 0x0067	; 0x800067 <midi_channel>
+ 50c:	29 17       	cp	r18, r25
+ 50e:	09 f4       	brne	.+2      	; 0x512 <__stack+0xb3>
+ 510:	77 cf       	rjmp	.-274    	; 0x400 <__DATA_REGION_LENGTH__>
+					
+				}//END CC
+			}
+		}
+	}
+} //end ISR
+ 512:	ff 91       	pop	r31
+ 514:	ef 91       	pop	r30
+ 516:	df 91       	pop	r29
+ 518:	cf 91       	pop	r28
+ 51a:	bf 91       	pop	r27
+ 51c:	af 91       	pop	r26
+ 51e:	9f 91       	pop	r25
+ 520:	8f 91       	pop	r24
+ 522:	7f 91       	pop	r23
+ 524:	6f 91       	pop	r22
+ 526:	5f 91       	pop	r21
+ 528:	4f 91       	pop	r20
+ 52a:	3f 91       	pop	r19
+ 52c:	2f 91       	pop	r18
+ 52e:	1f 91       	pop	r17
+ 530:	0f 91       	pop	r16
+ 532:	ff 90       	pop	r15
+ 534:	ef 90       	pop	r14
+ 536:	df 90       	pop	r13
+ 538:	cf 90       	pop	r12
+ 53a:	0f 90       	pop	r0
+ 53c:	0f be       	out	0x3f, r0	; 63
+ 53e:	0f 90       	pop	r0
+ 540:	1f 90       	pop	r1
+ 542:	18 95       	reti
+
+00000544 <set_LED>:
+
+
+
+void set_LED(uint8_t var){
+	
+	if (var==ENABLE)
+ 544:	81 30       	cpi	r24, 0x01	; 1
+ 546:	11 f4       	brne	.+4      	; 0x54c <set_LED+0x8>
+		DDRC |= (1<<LED_pin);
+ 548:	a0 9a       	sbi	0x14, 0	; 20
+ 54a:	08 95       	ret
+	
+	if(var==DISABLE)
+ 54c:	81 11       	cpse	r24, r1
+ 54e:	02 c0       	rjmp	.+4      	; 0x554 <set_LED+0x10>
+		DDRC &= 0xFF^(1 << LED_pin);
+ 550:	a0 98       	cbi	0x14, 0	; 20
+ 552:	08 95       	ret
+	
+	if(var==TOGGLE)
+ 554:	82 30       	cpi	r24, 0x02	; 2
+ 556:	21 f4       	brne	.+8      	; 0x560 <set_LED+0x1c>
+		DDRC ^= (1<<LED_pin);
+ 558:	94 b3       	in	r25, 0x14	; 20
+ 55a:	81 e0       	ldi	r24, 0x01	; 1
+ 55c:	89 27       	eor	r24, r25
+ 55e:	84 bb       	out	0x14, r24	; 20
+ 560:	08 95       	ret
+
+00000562 <midi_learn>:
+/*						 MIDI LEARN			                            */
+/************************************************************************/
+
+
+void midi_learn(void)
+{	
+ 562:	cf 92       	push	r12
+ 564:	df 92       	push	r13
+ 566:	ef 92       	push	r14
+ 568:	ff 92       	push	r15
+ 56a:	0f 93       	push	r16
+ 56c:	1f 93       	push	r17
+ 56e:	cf 93       	push	r28
+ 570:	df 93       	push	r29
+	static uint8_t button_bounce = 0;
+	static uint8_t button_last = 0;
+	uint8_t blink_counter = 1;
+	uint8_t firstrelease_flag = 1;
+		
+	midi_learn_mode = 1; //set global flag for MIDI RX ISR
+ 572:	81 e0       	ldi	r24, 0x01	; 1
+ 574:	80 93 8a 01 	sts	0x018A, r24	; 0x80018a <midi_learn_mode>
+	midi_learn_current = 0;
+ 578:	10 92 89 01 	sts	0x0189, r1	; 0x800189 <midi_learn_current>
+	//ALL OFF
+	(*clear_pin_ptr)(0);
+ 57c:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 580:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 584:	80 e0       	ldi	r24, 0x00	; 0
+ 586:	09 95       	icall
+	(*clear_pin_ptr)(1);
+ 588:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 58c:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 590:	81 e0       	ldi	r24, 0x01	; 1
+ 592:	09 95       	icall
+	(*clear_pin_ptr)(2);
+ 594:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 598:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 59c:	82 e0       	ldi	r24, 0x02	; 2
+ 59e:	09 95       	icall
+	(*clear_pin_ptr)(3);
+ 5a0:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 5a4:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 5a8:	83 e0       	ldi	r24, 0x03	; 3
+ 5aa:	09 95       	icall
+	(*clear_pin_ptr)(4);
+ 5ac:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 5b0:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 5b4:	84 e0       	ldi	r24, 0x04	; 4
+ 5b6:	09 95       	icall
+	(*clear_pin_ptr)(5);
+ 5b8:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 5bc:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 5c0:	85 e0       	ldi	r24, 0x05	; 5
+ 5c2:	09 95       	icall
+	(*clear_pin_ptr)(6);
+ 5c4:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 5c8:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 5cc:	86 e0       	ldi	r24, 0x06	; 6
+ 5ce:	09 95       	icall
+	(*clear_pin_ptr)(7);
+ 5d0:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 5d4:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 5d8:	87 e0       	ldi	r24, 0x07	; 7
+ 5da:	09 95       	icall
+
+	set_LED(ENABLE);
+ 5dc:	81 e0       	ldi	r24, 0x01	; 1
+ 5de:	b2 df       	rcall	.-156    	; 0x544 <set_LED>
+	static uint8_t learn_button = BUTTON_UP;
+	static uint8_t button_now = 0;
+	static uint8_t button_bounce = 0;
+	static uint8_t button_last = 0;
+	uint8_t blink_counter = 1;
+	uint8_t firstrelease_flag = 1;
+ 5e0:	01 e0       	ldi	r16, 0x01	; 1
+{	
+	static uint8_t learn_button = BUTTON_UP;
+	static uint8_t button_now = 0;
+	static uint8_t button_bounce = 0;
+	static uint8_t button_last = 0;
+	uint8_t blink_counter = 1;
+ 5e2:	d1 e0       	ldi	r29, 0x01	; 1
+			if(learn_button == BUTTON_DOWN){
+				if(setting_wait_flag == 1){
+					if (setting_wait_counter >=200){
+						setting_wait_counter = 0;
+						setting_wait_flag = 0;			
+						midi_learn_current = 8; // leave 
+ 5e4:	68 94       	set
+ 5e6:	cc 24       	eor	r12, r12
+ 5e8:	c3 f8       	bld	r12, 3
+			
+				firstrelease_flag = 0;
+			}
+
+			if (learn_button == BUTTON_PRESSED){
+				learn_button = BUTTON_DOWN;
+ 5ea:	68 94       	set
+ 5ec:	ff 24       	eor	r15, r15
+ 5ee:	f1 f8       	bld	r15, 1
+				//set_LED(ENABLE);
+				if(setting_wait_flag == 0){	//START THE WAIT
+					setting_wait_counter = 0;
+					setting_wait_flag = 1;
+ 5f0:	11 e0       	ldi	r17, 0x01	; 1
+						
+					if(button_now == 0){
+						learn_button = BUTTON_RELEASED;
+						//set_LED(DISABLE);
+						}else{
+						learn_button = BUTTON_PRESSED;
+ 5f2:	0f 2e       	mov	r0, r31
+ 5f4:	f3 e0       	ldi	r31, 0x03	; 3
+ 5f6:	df 2e       	mov	r13, r31
+ 5f8:	f0 2d       	mov	r31, r0
+				}else{
+					
+				if (button_now != button_last){
+						
+					if(button_now == 0){
+						learn_button = BUTTON_RELEASED;
+ 5fa:	68 94       	set
+ 5fc:	ee 24       	eor	r14, r14
+ 5fe:	e2 f8       	bld	r14, 2
+	(*clear_pin_ptr)(6);
+	(*clear_pin_ptr)(7);
+
+	set_LED(ENABLE);
+	
+	while(midi_learn_current<8){
+ 600:	77 c0       	rjmp	.+238    	; 0x6f0 <midi_learn+0x18e>
+
+			//CHECK FOR LEAVE SETTINGS MENU - LEARN BUTTON HAS TO BE DOWN FOR 3 SEC
+			if ((learn_button == BUTTON_RELEASED)){
+ 602:	80 91 60 00 	lds	r24, 0x0060	; 0x800060 <__DATA_REGION_ORIGIN__>
+ 606:	84 30       	cpi	r24, 0x04	; 4
+ 608:	a1 f4       	brne	.+40     	; 0x632 <midi_learn+0xd0>
+				setting_wait_counter = 0;
+ 60a:	10 92 87 01 	sts	0x0187, r1	; 0x800187 <setting_wait_counter+0x1>
+ 60e:	10 92 86 01 	sts	0x0186, r1	; 0x800186 <setting_wait_counter>
+				setting_wait_flag = 0;
+ 612:	10 92 85 01 	sts	0x0185, r1	; 0x800185 <setting_wait_flag>
+				learn_button = BUTTON_UP;
+ 616:	10 93 60 00 	sts	0x0060, r17	; 0x800060 <__DATA_REGION_ORIGIN__>
+	
+				if (!firstrelease_flag){
+ 61a:	01 11       	cpse	r16, r1
+ 61c:	ba c0       	rjmp	.+372    	; 0x792 <midi_learn+0x230>
+					if (module_mode==MODE_VELOCITY)
+ 61e:	80 91 66 00 	lds	r24, 0x0066	; 0x800066 <module_mode>
+ 622:	81 30       	cpi	r24, 0x01	; 1
+ 624:	19 f4       	brne	.+6      	; 0x62c <midi_learn+0xca>
+						module_mode = MODE_CC;
+ 626:	f0 92 66 00 	sts	0x0066, r15	; 0x800066 <module_mode>
+ 62a:	b3 c0       	rjmp	.+358    	; 0x792 <midi_learn+0x230>
+					else
+						module_mode = MODE_VELOCITY;
+ 62c:	10 93 66 00 	sts	0x0066, r17	; 0x800066 <module_mode>
+ 630:	b0 c0       	rjmp	.+352    	; 0x792 <midi_learn+0x230>
+				}
+			
+				firstrelease_flag = 0;
+			}
+
+			if (learn_button == BUTTON_PRESSED){
+ 632:	83 30       	cpi	r24, 0x03	; 3
+ 634:	69 f4       	brne	.+26     	; 0x650 <midi_learn+0xee>
+				learn_button = BUTTON_DOWN;
+ 636:	f0 92 60 00 	sts	0x0060, r15	; 0x800060 <__DATA_REGION_ORIGIN__>
+				//set_LED(ENABLE);
+				if(setting_wait_flag == 0){	//START THE WAIT
+ 63a:	80 91 85 01 	lds	r24, 0x0185	; 0x800185 <setting_wait_flag>
+ 63e:	81 11       	cpse	r24, r1
+ 640:	0b c0       	rjmp	.+22     	; 0x658 <midi_learn+0xf6>
+					setting_wait_counter = 0;
+ 642:	10 92 87 01 	sts	0x0187, r1	; 0x800187 <setting_wait_counter+0x1>
+ 646:	10 92 86 01 	sts	0x0186, r1	; 0x800186 <setting_wait_counter>
+					setting_wait_flag = 1;
+ 64a:	10 93 85 01 	sts	0x0185, r17	; 0x800185 <setting_wait_flag>
+ 64e:	08 c0       	rjmp	.+16     	; 0x660 <midi_learn+0xfe>
+				}
+			}
+			
+			if(learn_button == BUTTON_DOWN){
+ 650:	80 91 60 00 	lds	r24, 0x0060	; 0x800060 <__DATA_REGION_ORIGIN__>
+ 654:	82 30       	cpi	r24, 0x02	; 2
+ 656:	99 f4       	brne	.+38     	; 0x67e <midi_learn+0x11c>
+				if(setting_wait_flag == 1){
+ 658:	80 91 85 01 	lds	r24, 0x0185	; 0x800185 <setting_wait_flag>
+ 65c:	81 30       	cpi	r24, 0x01	; 1
+ 65e:	79 f4       	brne	.+30     	; 0x67e <midi_learn+0x11c>
+					if (setting_wait_counter >=200){
+ 660:	80 91 86 01 	lds	r24, 0x0186	; 0x800186 <setting_wait_counter>
+ 664:	90 91 87 01 	lds	r25, 0x0187	; 0x800187 <setting_wait_counter+0x1>
+ 668:	88 3c       	cpi	r24, 0xC8	; 200
+ 66a:	91 05       	cpc	r25, r1
+ 66c:	40 f0       	brcs	.+16     	; 0x67e <midi_learn+0x11c>
+						setting_wait_counter = 0;
+ 66e:	10 92 87 01 	sts	0x0187, r1	; 0x800187 <setting_wait_counter+0x1>
+ 672:	10 92 86 01 	sts	0x0186, r1	; 0x800186 <setting_wait_counter>
+						setting_wait_flag = 0;			
+ 676:	10 92 85 01 	sts	0x0185, r1	; 0x800185 <setting_wait_flag>
+						midi_learn_current = 8; // leave 
+ 67a:	c0 92 89 01 	sts	0x0189, r12	; 0x800189 <midi_learn_current>
+		
+		
+		/************************************************************************/
+		/*                    keyscan                                           */
+		/************************************************************************/
+		if ((TIFR>>OCF2)&1)
+ 67e:	08 b6       	in	r0, 0x38	; 56
+ 680:	07 fe       	sbrs	r0, 7
+ 682:	36 c0       	rjmp	.+108    	; 0x6f0 <midi_learn+0x18e>
+		{
+			//keyscan(&buttons);
+			TCNT2 = 0; //reset timer
+ 684:	14 bc       	out	0x24, r1	; 36
+			TIFR |= (1 << OCF2); //reset flag
+ 686:	88 b7       	in	r24, 0x38	; 56
+ 688:	80 68       	ori	r24, 0x80	; 128
+ 68a:	88 bf       	out	0x38, r24	; 56
+				
+			button_now = PINC & (1 << BUTTON_PIN);
+ 68c:	c3 b3       	in	r28, 0x13	; 19
+ 68e:	c2 70       	andi	r28, 0x02	; 2
+ 690:	c0 93 7a 01 	sts	0x017A, r28	; 0x80017a <button_now.2190>
+			
+			blink_counter++;
+ 694:	df 5f       	subi	r29, 0xFF	; 255
+			
+			if ((blink_counter&0xF) == 0){
+ 696:	8d 2f       	mov	r24, r29
+ 698:	8f 70       	andi	r24, 0x0F	; 15
+ 69a:	49 f4       	brne	.+18     	; 0x6ae <midi_learn+0x14c>
+				if (module_mode==MODE_VELOCITY)
+ 69c:	80 91 66 00 	lds	r24, 0x0066	; 0x800066 <module_mode>
+ 6a0:	81 30       	cpi	r24, 0x01	; 1
+ 6a2:	19 f4       	brne	.+6      	; 0x6aa <midi_learn+0x148>
+					set_LED(ENABLE);
+ 6a4:	81 2f       	mov	r24, r17
+ 6a6:	4e df       	rcall	.-356    	; 0x544 <set_LED>
+ 6a8:	02 c0       	rjmp	.+4      	; 0x6ae <midi_learn+0x14c>
+				else
+					set_LED(TOGGLE);
+ 6aa:	8f 2d       	mov	r24, r15
+ 6ac:	4b df       	rcall	.-362    	; 0x544 <set_LED>
+			}	
+					
+			if (button_now != button_bounce){
+ 6ae:	80 91 79 01 	lds	r24, 0x0179	; 0x800179 <button_bounce.2191>
+ 6b2:	c8 17       	cp	r28, r24
+ 6b4:	19 f0       	breq	.+6      	; 0x6bc <midi_learn+0x15a>
+				button_bounce = button_now;
+ 6b6:	c0 93 79 01 	sts	0x0179, r28	; 0x800179 <button_bounce.2191>
+ 6ba:	0d c0       	rjmp	.+26     	; 0x6d6 <midi_learn+0x174>
+				}else{
+					
+				if (button_now != button_last){
+ 6bc:	80 91 78 01 	lds	r24, 0x0178	; 0x800178 <__data_end>
+ 6c0:	c8 17       	cp	r28, r24
+ 6c2:	49 f0       	breq	.+18     	; 0x6d6 <midi_learn+0x174>
+						
+					if(button_now == 0){
+ 6c4:	c1 11       	cpse	r28, r1
+ 6c6:	03 c0       	rjmp	.+6      	; 0x6ce <midi_learn+0x16c>
+						learn_button = BUTTON_RELEASED;
+ 6c8:	e0 92 60 00 	sts	0x0060, r14	; 0x800060 <__DATA_REGION_ORIGIN__>
+ 6cc:	02 c0       	rjmp	.+4      	; 0x6d2 <midi_learn+0x170>
+						//set_LED(DISABLE);
+						}else{
+						learn_button = BUTTON_PRESSED;
+ 6ce:	d0 92 60 00 	sts	0x0060, r13	; 0x800060 <__DATA_REGION_ORIGIN__>
+						//	set_LED(ENABLE);
+					}
+						
+					button_last = button_now;
+ 6d2:	c0 93 78 01 	sts	0x0178, r28	; 0x800178 <__data_end>
+				}
+			}
+
+			if(setting_wait_flag == 1)
+ 6d6:	80 91 85 01 	lds	r24, 0x0185	; 0x800185 <setting_wait_flag>
+ 6da:	81 30       	cpi	r24, 0x01	; 1
+ 6dc:	49 f4       	brne	.+18     	; 0x6f0 <midi_learn+0x18e>
+			setting_wait_counter++;
+ 6de:	80 91 86 01 	lds	r24, 0x0186	; 0x800186 <setting_wait_counter>
+ 6e2:	90 91 87 01 	lds	r25, 0x0187	; 0x800187 <setting_wait_counter+0x1>
+ 6e6:	01 96       	adiw	r24, 0x01	; 1
+ 6e8:	90 93 87 01 	sts	0x0187, r25	; 0x800187 <setting_wait_counter+0x1>
+ 6ec:	80 93 86 01 	sts	0x0186, r24	; 0x800186 <setting_wait_counter>
+	(*clear_pin_ptr)(6);
+	(*clear_pin_ptr)(7);
+
+	set_LED(ENABLE);
+	
+	while(midi_learn_current<8){
+ 6f0:	80 91 89 01 	lds	r24, 0x0189	; 0x800189 <midi_learn_current>
+ 6f4:	88 30       	cpi	r24, 0x08	; 8
+ 6f6:	08 f4       	brcc	.+2      	; 0x6fa <midi_learn+0x198>
+ 6f8:	84 cf       	rjmp	.-248    	; 0x602 <midi_learn+0xa0>
+			setting_wait_counter++;
+		} //KEYSCAN END
+
+	} //STAY HERE LOOP END
+	
+	midi_learn_mode=0;//DONE LEARNING!
+ 6fa:	10 92 8a 01 	sts	0x018A, r1	; 0x80018a <midi_learn_mode>
+	
+	set_LED(DISABLE);
+ 6fe:	80 e0       	ldi	r24, 0x00	; 0
+ 700:	21 df       	rcall	.-446    	; 0x544 <set_LED>
+
+
+	//SAVE TO EEPROM 
+	do {} while (!eeprom_is_ready());
+ 702:	e1 99       	sbic	0x1c, 1	; 28
+ 704:	fe cf       	rjmp	.-4      	; 0x702 <midi_learn+0x1a0>
+	//save Channel
+	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
+	eeprom_write_byte(EEPROM_CHANNEL_ADDR,midi_channel);
+ 706:	60 91 67 00 	lds	r22, 0x0067	; 0x800067 <midi_channel>
+ 70a:	80 e0       	ldi	r24, 0x00	; 0
+ 70c:	91 e0       	ldi	r25, 0x01	; 1
+ 70e:	0f d2       	rcall	.+1054   	; 0xb2e <eeprom_write_byte>
+	
+	do {} while (!eeprom_is_ready());
+ 710:	e1 99       	sbic	0x1c, 1	; 28
+ 712:	fe cf       	rjmp	.-4      	; 0x710 <midi_learn+0x1ae>
+	//save Channel
+	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
+	eeprom_write_byte(EEPROM_MODE_ADDR,module_mode);
+ 714:	60 91 66 00 	lds	r22, 0x0066	; 0x800066 <module_mode>
+ 718:	80 e1       	ldi	r24, 0x10	; 16
+ 71a:	91 e0       	ldi	r25, 0x01	; 1
+ 71c:	08 d2       	rcall	.+1040   	; 0xb2e <eeprom_write_byte>
+			
+	do {} while (!eeprom_is_ready());
+ 71e:	e1 99       	sbic	0x1c, 1	; 28
+ 720:	fe cf       	rjmp	.-4      	; 0x71e <midi_learn+0x1bc>
+	//load map
+	//	eeprom_read_block(&midi_note_map,EEPROM_MAP_ADDR,8);
+	eeprom_write_block(&midi_note_map,EEPROM_MAP_ADDR,8);
+ 722:	48 e0       	ldi	r20, 0x08	; 8
+ 724:	50 e0       	ldi	r21, 0x00	; 0
+ 726:	61 e0       	ldi	r22, 0x01	; 1
+ 728:	71 e0       	ldi	r23, 0x01	; 1
+ 72a:	80 e7       	ldi	r24, 0x70	; 112
+ 72c:	90 e0       	ldi	r25, 0x00	; 0
+ 72e:	f6 d1       	rcall	.+1004   	; 0xb1c <eeprom_write_block>
+
+	//ALL OFF
+	(*clear_pin_ptr)(0);
+ 730:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 734:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 738:	80 e0       	ldi	r24, 0x00	; 0
+ 73a:	09 95       	icall
+	(*clear_pin_ptr)(1);
+ 73c:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 740:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 744:	81 e0       	ldi	r24, 0x01	; 1
+ 746:	09 95       	icall
+	(*clear_pin_ptr)(2);
+ 748:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 74c:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 750:	82 e0       	ldi	r24, 0x02	; 2
+ 752:	09 95       	icall
+	(*clear_pin_ptr)(3);
+ 754:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 758:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 75c:	83 e0       	ldi	r24, 0x03	; 3
+ 75e:	09 95       	icall
+	(*clear_pin_ptr)(4);
+ 760:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 764:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 768:	84 e0       	ldi	r24, 0x04	; 4
+ 76a:	09 95       	icall
+	(*clear_pin_ptr)(5);
+ 76c:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 770:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 774:	85 e0       	ldi	r24, 0x05	; 5
+ 776:	09 95       	icall
+	(*clear_pin_ptr)(6);
+ 778:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 77c:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 780:	86 e0       	ldi	r24, 0x06	; 6
+ 782:	09 95       	icall
+	(*clear_pin_ptr)(7);
+ 784:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 788:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 78c:	87 e0       	ldi	r24, 0x07	; 7
+ 78e:	09 95       	icall
+
+	//end midi learn mode in MIDI RX ISR
+	
+	return;
+ 790:	02 c0       	rjmp	.+4      	; 0x796 <midi_learn+0x234>
+/*						 MIDI LEARN			                            */
+/************************************************************************/
+
+
+void midi_learn(void)
+{	
+ 792:	00 e0       	ldi	r16, 0x00	; 0
+ 794:	74 cf       	rjmp	.-280    	; 0x67e <midi_learn+0x11c>
+
+	//end midi learn mode in MIDI RX ISR
+	
+	return;
+	
+}
+ 796:	df 91       	pop	r29
+ 798:	cf 91       	pop	r28
+ 79a:	1f 91       	pop	r17
+ 79c:	0f 91       	pop	r16
+ 79e:	ff 90       	pop	r15
+ 7a0:	ef 90       	pop	r14
+ 7a2:	df 90       	pop	r13
+ 7a4:	cf 90       	pop	r12
+ 7a6:	08 95       	ret
+
+000007a8 <__vector_6>:
+	
+	return;
+}
+
+
+ISR(TIMER1_COMPA_vect){
+ 7a8:	1f 92       	push	r1
+ 7aa:	0f 92       	push	r0
+ 7ac:	0f b6       	in	r0, 0x3f	; 63
+ 7ae:	0f 92       	push	r0
+ 7b0:	11 24       	eor	r1, r1
+ 7b2:	1f 93       	push	r17
+ 7b4:	2f 93       	push	r18
+ 7b6:	3f 93       	push	r19
+ 7b8:	4f 93       	push	r20
+ 7ba:	5f 93       	push	r21
+ 7bc:	6f 93       	push	r22
+ 7be:	7f 93       	push	r23
+ 7c0:	8f 93       	push	r24
+ 7c2:	9f 93       	push	r25
+ 7c4:	af 93       	push	r26
+ 7c6:	bf 93       	push	r27
+ 7c8:	cf 93       	push	r28
+ 7ca:	df 93       	push	r29
+ 7cc:	ef 93       	push	r30
+ 7ce:	ff 93       	push	r31
+	/************************************************************************/
+	/*                    CLK PULSE                                         */
+	/************************************************************************/
+	
+	//TCCR1B = 0; //stop timer
+	TIFR |= (1 << OCF1A); //reset flag
+ 7d0:	88 b7       	in	r24, 0x38	; 56
+ 7d2:	80 61       	ori	r24, 0x10	; 16
+ 7d4:	88 bf       	out	0x38, r24	; 56
+ 7d6:	cd e7       	ldi	r28, 0x7D	; 125
+ 7d8:	d1 e0       	ldi	r29, 0x01	; 1
+	
+	//decrease tick cntr 
+	for (uint8_t i = 0; i<8; i++)
+ 7da:	10 e0       	ldi	r17, 0x00	; 0
+	{	
+		if (pulse_timer[i] != 0)
+ 7dc:	88 81       	ld	r24, Y
+ 7de:	88 23       	and	r24, r24
+ 7e0:	51 f0       	breq	.+20     	; 0x7f6 <__vector_6+0x4e>
+		{
+			pulse_timer[i]--;
+ 7e2:	81 50       	subi	r24, 0x01	; 1
+ 7e4:	88 83       	st	Y, r24
+			if (pulse_timer[i] == 0)
+ 7e6:	81 11       	cpse	r24, r1
+ 7e8:	06 c0       	rjmp	.+12     	; 0x7f6 <__vector_6+0x4e>
+			{
+				(*clear_pin_ptr)(i);
+ 7ea:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 7ee:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 7f2:	81 2f       	mov	r24, r17
+ 7f4:	09 95       	icall
+	
+	//TCCR1B = 0; //stop timer
+	TIFR |= (1 << OCF1A); //reset flag
+	
+	//decrease tick cntr 
+	for (uint8_t i = 0; i<8; i++)
+ 7f6:	1f 5f       	subi	r17, 0xFF	; 255
+ 7f8:	21 96       	adiw	r28, 0x01	; 1
+ 7fa:	18 30       	cpi	r17, 0x08	; 8
+ 7fc:	79 f7       	brne	.-34     	; 0x7dc <__vector_6+0x34>
+			{
+				(*clear_pin_ptr)(i);
+			}
+		}
+	}
+}
+ 7fe:	ff 91       	pop	r31
+ 800:	ef 91       	pop	r30
+ 802:	df 91       	pop	r29
+ 804:	cf 91       	pop	r28
+ 806:	bf 91       	pop	r27
+ 808:	af 91       	pop	r26
+ 80a:	9f 91       	pop	r25
+ 80c:	8f 91       	pop	r24
+ 80e:	7f 91       	pop	r23
+ 810:	6f 91       	pop	r22
+ 812:	5f 91       	pop	r21
+ 814:	4f 91       	pop	r20
+ 816:	3f 91       	pop	r19
+ 818:	2f 91       	pop	r18
+ 81a:	1f 91       	pop	r17
+ 81c:	0f 90       	pop	r0
+ 81e:	0f be       	out	0x3f, r0	; 63
+ 820:	0f 90       	pop	r0
+ 822:	1f 90       	pop	r1
+ 824:	18 95       	reti
+
+00000826 <start_timer1>:
+
+void start_timer1(uint8_t cmp_value){
+	TCNT1 = 0;
+ 826:	1d bc       	out	0x2d, r1	; 45
+ 828:	1c bc       	out	0x2c, r1	; 44
+	TCCR1A = 0;
+ 82a:	1f bc       	out	0x2f, r1	; 47
+	TCCR1B = (0b101<<CS00)|(1 << WGM12);///1024 & CTC
+ 82c:	9d e0       	ldi	r25, 0x0D	; 13
+ 82e:	9e bd       	out	0x2e, r25	; 46
+	OCR1A = cmp_value; // 157;//ca. 10ms@16MHz
+ 830:	90 e0       	ldi	r25, 0x00	; 0
+ 832:	9b bd       	out	0x2b, r25	; 43
+ 834:	8a bd       	out	0x2a, r24	; 42
+	TIFR |= (1 << OCF1A);
+ 836:	88 b7       	in	r24, 0x38	; 56
+ 838:	80 61       	ori	r24, 0x10	; 16
+ 83a:	88 bf       	out	0x38, r24	; 56
+	TIMSK |= (1 << OCIE1A);
+ 83c:	89 b7       	in	r24, 0x39	; 57
+ 83e:	80 61       	ori	r24, 0x10	; 16
+ 840:	89 bf       	out	0x39, r24	; 57
+ 842:	08 95       	ret
+
+00000844 <main>:
+int main(void)
+{
+
+/* GPIO INIT */
+	//DDRA = 0xFF; //ROW&COLUMN FOR LED/BUTTON	
+	DDRC = 0x0C | (1 << LED_pin) | (1 << BUTTON_PIN); //LDAC & CLEAR & LED
+ 844:	8f e0       	ldi	r24, 0x0F	; 15
+ 846:	84 bb       	out	0x14, r24	; 20
+	DDRB = 0x01; // Trigger Out 0	
+ 848:	81 e0       	ldi	r24, 0x01	; 1
+ 84a:	87 bb       	out	0x17, r24	; 23
+	DDRD = 0xFE; //Trigger outs 1-7
+ 84c:	8e ef       	ldi	r24, 0xFE	; 254
+ 84e:	81 bb       	out	0x11, r24	; 17
+	//DDRE = 0xFC; //ENABLE outs 7-2
+	//DDRG = 0x03; //ENABLE outs 1,0
+    //DDRF = 0x0C; // 0,1 Button Ins 2,3 Clock outs 
+   
+	//PORTC |= (1 << BUTTON_PIN);
+    PORTD |= 0xFE; //ALL GATES LOW (Inverter Out)
+ 850:	82 b3       	in	r24, 0x12	; 18
+ 852:	8e 6f       	ori	r24, 0xFE	; 254
+ 854:	82 bb       	out	0x12, r24	; 18
+    PORTB |= 0x01; // 
+ 856:	c0 9a       	sbi	0x18, 0	; 24
+	
+	set_LED(ENABLE);
+ 858:	81 e0       	ldi	r24, 0x01	; 1
+ 85a:	74 de       	rcall	.-792    	; 0x544 <set_LED>
+	#else
+		//round up by default
+		__ticks_dc = (uint32_t)(ceil(fabs(__tmp)));
+	#endif
+
+	__builtin_avr_delay_cycles(__ticks_dc);
+ 85c:	2f ef       	ldi	r18, 0xFF	; 255
+ 85e:	85 ea       	ldi	r24, 0xA5	; 165
+ 860:	9e e0       	ldi	r25, 0x0E	; 14
+ 862:	21 50       	subi	r18, 0x01	; 1
+ 864:	80 40       	sbci	r24, 0x00	; 0
+ 866:	90 40       	sbci	r25, 0x00	; 0
+ 868:	e1 f7       	brne	.-8      	; 0x862 <main+0x1e>
+ 86a:	00 c0       	rjmp	.+0      	; 0x86c <main+0x28>
+ 86c:	00 00       	nop
+	_delay_ms(300);
+	set_LED(DISABLE);
+ 86e:	80 e0       	ldi	r24, 0x00	; 0
+ 870:	69 de       	rcall	.-814    	; 0x544 <set_LED>
+
+	#define BUTTONFIXVARIABLE (uint8_t *) 0x07
+	//THIS PART IS FOR HARDWARE VERSION 1.5 and up so Code is backwards compatible
+	uint8_t buttonfix_flag = 0;
+
+	do {} while (!eeprom_is_ready());
+ 872:	e1 99       	sbic	0x1c, 1	; 28
+ 874:	fe cf       	rjmp	.-4      	; 0x872 <main+0x2e>
+	//load Channel
+	buttonfix_flag = eeprom_read_byte(BUTTONFIXVARIABLE);
+ 876:	87 e0       	ldi	r24, 0x07	; 7
+ 878:	90 e0       	ldi	r25, 0x00	; 0
+ 87a:	48 d1       	rcall	.+656    	; 0xb0c <eeprom_read_byte>
+
+	if (buttonfix_flag == 0xAA)
+ 87c:	8a 3a       	cpi	r24, 0xAA	; 170
+ 87e:	09 f4       	brne	.+2      	; 0x882 <main+0x3e>
+	{
+		DDRC &= ~((1 << BUTTON_PIN));//INPUT
+ 880:	a1 98       	cbi	0x14, 1	; 20
+	//buttons = { {BUTTON_UP,BUTTON_UP,BUTTON_UP,BUTTON_UP,BUTTON_UP,BUTTON_UP,BUTTON_UP,BUTTON_UP},BUTTON_UP,BUTTON_UP };	
+				
+	/* Blink Timer Init */
+//	TCCR1B = 0b010; //FREE RUNNING, PORT disconnected, /64
+	/* Button Poll Timer */
+	TCCR2 = (1 << WGM20)|(0 << WGM21)|(0b111<<CS20);//CTC, PORT disconnected, /1024
+ 882:	87 e4       	ldi	r24, 0x47	; 71
+ 884:	85 bd       	out	0x25, r24	; 37
+	OCR2 = 157;//ca. 10ms@16MHz
+ 886:	8d e9       	ldi	r24, 0x9D	; 157
+ 888:	83 bd       	out	0x23, r24	; 35
+	
+	//timer1 is for gate --> pulse conversion
+	start_timer1(16);	
+ 88a:	80 e1       	ldi	r24, 0x10	; 16
+ 88c:	cc df       	rcall	.-104    	; 0x826 <start_timer1>
+	
+	
+	/* MIDI INIT */
+	UCSRB = (1<<RXCIE)|(1<<RXEN);
+ 88e:	80 e9       	ldi	r24, 0x90	; 144
+ 890:	8a b9       	out	0x0a, r24	; 10
+	UCSRC = (1<<UCSZ0)|(1<<UCSZ1);
+ 892:	86 e0       	ldi	r24, 0x06	; 6
+ 894:	80 bd       	out	0x20, r24	; 32
+	UBRRH = (unsigned char)(MYUBRR>>8);
+ 896:	10 bc       	out	0x20, r1	; 32
+	UBRRL = (unsigned char) MYUBRR;
+ 898:	8f e1       	ldi	r24, 0x1F	; 31
+ 89a:	89 b9       	out	0x09, r24	; 9
+	
+/* LOAD MIDI MAP FROM EEPROM*/
+	do {} while (!eeprom_is_ready());
+ 89c:	e1 99       	sbic	0x1c, 1	; 28
+ 89e:	fe cf       	rjmp	.-4      	; 0x89c <main+0x58>
+	//load Channel 
+	midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
+ 8a0:	80 e0       	ldi	r24, 0x00	; 0
+ 8a2:	91 e0       	ldi	r25, 0x01	; 1
+ 8a4:	33 d1       	rcall	.+614    	; 0xb0c <eeprom_read_byte>
+ 8a6:	80 93 67 00 	sts	0x0067, r24	; 0x800067 <midi_channel>
+	do {} while (!eeprom_is_ready());
+ 8aa:	e1 99       	sbic	0x1c, 1	; 28
+ 8ac:	fe cf       	rjmp	.-4      	; 0x8aa <main+0x66>
+	//load map
+	eeprom_read_block(&midi_note_map,EEPROM_MAP_ADDR,8);	
+ 8ae:	48 e0       	ldi	r20, 0x08	; 8
+ 8b0:	50 e0       	ldi	r21, 0x00	; 0
+ 8b2:	61 e0       	ldi	r22, 0x01	; 1
+ 8b4:	71 e0       	ldi	r23, 0x01	; 1
+ 8b6:	80 e7       	ldi	r24, 0x70	; 112
+ 8b8:	90 e0       	ldi	r25, 0x00	; 0
+ 8ba:	18 d1       	rcall	.+560    	; 0xaec <eeprom_read_block>
+	do {} while (!eeprom_is_ready());
+ 8bc:	e1 99       	sbic	0x1c, 1	; 28
+ 8be:	fe cf       	rjmp	.-4      	; 0x8bc <main+0x78>
+	//load Channel
+	module_mode = eeprom_read_byte(EEPROM_MODE_ADDR);	
+ 8c0:	80 e1       	ldi	r24, 0x10	; 16
+ 8c2:	91 e0       	ldi	r25, 0x01	; 1
+ 8c4:	23 d1       	rcall	.+582    	; 0xb0c <eeprom_read_byte>
+ 8c6:	80 93 66 00 	sts	0x0066, r24	; 0x800066 <module_mode>
+	
+	
+	
+	do {} while (!eeprom_is_ready());
+ 8ca:	e1 99       	sbic	0x1c, 1	; 28
+ 8cc:	fe cf       	rjmp	.-4      	; 0x8ca <main+0x86>
+	//set map to default if never learned:
+	if (midi_note_map[0]==0xFF)
+ 8ce:	80 91 70 00 	lds	r24, 0x0070	; 0x800070 <midi_note_map>
+ 8d2:	8f 3f       	cpi	r24, 0xFF	; 255
+ 8d4:	09 f4       	brne	.+2      	; 0x8d8 <main+0x94>
+		set_default();
+ 8d6:	d8 dc       	rcall	.-1616   	; 0x288 <set_default>
+
+	
+/* CHECK FOR EXPANDERS */
+	//uint8_t i2cread[5] = {NULL};
+	//TWI_READ_BULK(0x20,0x00,2,&i2cread);
+	PORTC = (1 << PC2)|(1 << PC3);	
+ 8d8:	8c e0       	ldi	r24, 0x0C	; 12
+ 8da:	85 bb       	out	0x15, r24	; 21
+	DDRC  |= (1 << PC2)|(1 << PC3);
+ 8dc:	84 b3       	in	r24, 0x14	; 20
+ 8de:	8c 60       	ori	r24, 0x0C	; 12
+ 8e0:	84 bb       	out	0x14, r24	; 20
+	
+	velocity_out = test_max5825();	//Velocity Out Expander present? (a.k.a. WK4) 
+ 8e2:	db d0       	rcall	.+438    	; 0xa9a <test_max5825>
+ 8e4:	80 93 88 01 	sts	0x0188, r24	; 0x800188 <velocity_out>
+//	if(velocity_out){
+		init_max5825();
+ 8e8:	be d0       	rcall	.+380    	; 0xa66 <init_max5825>
+		init_max5825();		
+ 8ea:	bd d0       	rcall	.+378    	; 0xa66 <init_max5825>
+//		max5825_set_load_channel(0,0xFfff);
+//	}
+
+	//GET HARDWARE REVISION
+	PORTB |= (1 << PB1); //PULLUP
+ 8ec:	c1 9a       	sbi	0x18, 1	; 24
+	DDRB &= ~(1 << PB1); //INPUT
+ 8ee:	b9 98       	cbi	0x17, 1	; 23
+ 8f0:	2f ef       	ldi	r18, 0xFF	; 255
+ 8f2:	81 ee       	ldi	r24, 0xE1	; 225
+ 8f4:	94 e0       	ldi	r25, 0x04	; 4
+ 8f6:	21 50       	subi	r18, 0x01	; 1
+ 8f8:	80 40       	sbci	r24, 0x00	; 0
+ 8fa:	90 40       	sbci	r25, 0x00	; 0
+ 8fc:	e1 f7       	brne	.-8      	; 0x8f6 <main+0xb2>
+ 8fe:	00 c0       	rjmp	.+0      	; 0x900 <main+0xbc>
+ 900:	00 00       	nop
+	_delay_ms(100);
+	
+	if ((PINB >> PB1) &1){
+ 902:	b1 9b       	sbis	0x16, 1	; 22
+ 904:	0d c0       	rjmp	.+26     	; 0x920 <main+0xdc>
+		//OLD HARDWARE
+		//SET PINS INVERSE
+		set_pin_ptr = & set_pin_inv;
+ 906:	84 e1       	ldi	r24, 0x14	; 20
+ 908:	91 e0       	ldi	r25, 0x01	; 1
+ 90a:	90 93 65 00 	sts	0x0065, r25	; 0x800065 <set_pin_ptr+0x1>
+ 90e:	80 93 64 00 	sts	0x0064, r24	; 0x800064 <set_pin_ptr>
+		clear_pin_ptr = & clear_pin_inv;
+ 912:	8c e2       	ldi	r24, 0x2C	; 44
+ 914:	91 e0       	ldi	r25, 0x01	; 1
+ 916:	90 93 63 00 	sts	0x0063, r25	; 0x800063 <clear_pin_ptr+0x1>
+ 91a:	80 93 62 00 	sts	0x0062, r24	; 0x800062 <clear_pin_ptr>
+ 91e:	0c c0       	rjmp	.+24     	; 0x938 <main+0xf4>
+		
+		} else {
+		//NEW HARDWARE - PIN TO GND
+		//SET PINS NORMAL
+		set_pin_ptr = & clear_pin_inv;
+ 920:	8c e2       	ldi	r24, 0x2C	; 44
+ 922:	91 e0       	ldi	r25, 0x01	; 1
+ 924:	90 93 65 00 	sts	0x0065, r25	; 0x800065 <set_pin_ptr+0x1>
+ 928:	80 93 64 00 	sts	0x0064, r24	; 0x800064 <set_pin_ptr>
+		clear_pin_ptr = & set_pin_inv;
+ 92c:	84 e1       	ldi	r24, 0x14	; 20
+ 92e:	91 e0       	ldi	r25, 0x01	; 1
+ 930:	90 93 63 00 	sts	0x0063, r25	; 0x800063 <clear_pin_ptr+0x1>
+ 934:	80 93 62 00 	sts	0x0062, r24	; 0x800062 <clear_pin_ptr>
+	}
+
+		(*clear_pin_ptr)(0);
+ 938:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 93c:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 940:	80 e0       	ldi	r24, 0x00	; 0
+ 942:	09 95       	icall
+		(*clear_pin_ptr)(1);
+ 944:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 948:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 94c:	81 e0       	ldi	r24, 0x01	; 1
+ 94e:	09 95       	icall
+		(*clear_pin_ptr)(2);
+ 950:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 954:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 958:	82 e0       	ldi	r24, 0x02	; 2
+ 95a:	09 95       	icall
+		(*clear_pin_ptr)(3);
+ 95c:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 960:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 964:	83 e0       	ldi	r24, 0x03	; 3
+ 966:	09 95       	icall
+		(*clear_pin_ptr)(4);
+ 968:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 96c:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 970:	84 e0       	ldi	r24, 0x04	; 4
+ 972:	09 95       	icall
+		(*clear_pin_ptr)(5);
+ 974:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 978:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 97c:	85 e0       	ldi	r24, 0x05	; 5
+ 97e:	09 95       	icall
+		(*clear_pin_ptr)(6);
+ 980:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 984:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 988:	86 e0       	ldi	r24, 0x06	; 6
+ 98a:	09 95       	icall
+		(*clear_pin_ptr)(7);
+ 98c:	e0 91 62 00 	lds	r30, 0x0062	; 0x800062 <clear_pin_ptr>
+ 990:	f0 91 63 00 	lds	r31, 0x0063	; 0x800063 <clear_pin_ptr+0x1>
+ 994:	87 e0       	ldi	r24, 0x07	; 7
+ 996:	09 95       	icall
+
+
+	midi_learn_mode = 0;
+ 998:	10 92 8a 01 	sts	0x018A, r1	; 0x80018a <midi_learn_mode>
+/* INTERRUPTS ENABLE */
+	sei();
+ 99c:	78 94       	sei
+		if(setting_wait_flag == 1){
+			if (setting_wait_counter >=200){
+			//	set_LED(ENABLE);
+				setting_wait_counter = 0;
+				setting_wait_flag = 0;				
+				learn_button = BUTTON_UP;
+ 99e:	c1 e0       	ldi	r28, 0x01	; 1
+		learn_button = BUTTON_UP;
+	//	set_LED(DISABLE);
+	}
+
+	if (learn_button == BUTTON_PRESSED){
+		learn_button = BUTTON_DOWN;
+ 9a0:	d2 e0       	ldi	r29, 0x02	; 2
+					
+					if(button_now == 0){
+						learn_button = BUTTON_RELEASED;
+						//set_LED(DISABLE);
+					}else{
+						learn_button = BUTTON_PRESSED;		
+ 9a2:	03 e0       	ldi	r16, 0x03	; 3
+			}else{			
+										
+				if (button_now != button_last){			
+					
+					if(button_now == 0){
+						learn_button = BUTTON_RELEASED;
+ 9a4:	14 e0       	ldi	r17, 0x04	; 4
+	static uint8_t button_bounce = 0;
+	static uint8_t button_last = 0;
+	
+
+	//CHECK FOR GOTO SETTINGS MENU - LEARN BUTTON HAS TO BE DOWN FOR 3 SEC 
+	if ((learn_button == BUTTON_RELEASED)){
+ 9a6:	80 91 61 00 	lds	r24, 0x0061	; 0x800061 <learn_button.2181>
+ 9aa:	84 30       	cpi	r24, 0x04	; 4
+ 9ac:	49 f4       	brne	.+18     	; 0x9c0 <main+0x17c>
+		setting_wait_counter = 0;
+ 9ae:	10 92 87 01 	sts	0x0187, r1	; 0x800187 <setting_wait_counter+0x1>
+ 9b2:	10 92 86 01 	sts	0x0186, r1	; 0x800186 <setting_wait_counter>
+		setting_wait_flag = 0;
+ 9b6:	10 92 85 01 	sts	0x0185, r1	; 0x800185 <setting_wait_flag>
+		learn_button = BUTTON_UP;
+ 9ba:	c0 93 61 00 	sts	0x0061, r28	; 0x800061 <learn_button.2181>
+ 9be:	27 c0       	rjmp	.+78     	; 0xa0e <main+0x1ca>
+	//	set_LED(DISABLE);
+	}
+
+	if (learn_button == BUTTON_PRESSED){
+ 9c0:	83 30       	cpi	r24, 0x03	; 3
+ 9c2:	69 f4       	brne	.+26     	; 0x9de <main+0x19a>
+		learn_button = BUTTON_DOWN;
+ 9c4:	d0 93 61 00 	sts	0x0061, r29	; 0x800061 <learn_button.2181>
+		//set_LED(ENABLE);		
+		if(setting_wait_flag == 0){	//START THE WAIT
+ 9c8:	80 91 85 01 	lds	r24, 0x0185	; 0x800185 <setting_wait_flag>
+ 9cc:	81 11       	cpse	r24, r1
+ 9ce:	0b c0       	rjmp	.+22     	; 0x9e6 <main+0x1a2>
+			setting_wait_counter = 0;
+ 9d0:	10 92 87 01 	sts	0x0187, r1	; 0x800187 <setting_wait_counter+0x1>
+ 9d4:	10 92 86 01 	sts	0x0186, r1	; 0x800186 <setting_wait_counter>
+			setting_wait_flag = 1;
+ 9d8:	c0 93 85 01 	sts	0x0185, r28	; 0x800185 <setting_wait_flag>
+ 9dc:	08 c0       	rjmp	.+16     	; 0x9ee <main+0x1aa>
+			//LEDs.groupLED = LED_BLINK2;
+
+		}
+	}
+		
+	if(learn_button == BUTTON_DOWN){
+ 9de:	80 91 61 00 	lds	r24, 0x0061	; 0x800061 <learn_button.2181>
+ 9e2:	82 30       	cpi	r24, 0x02	; 2
+ 9e4:	a1 f4       	brne	.+40     	; 0xa0e <main+0x1ca>
+		if(setting_wait_flag == 1){
+ 9e6:	80 91 85 01 	lds	r24, 0x0185	; 0x800185 <setting_wait_flag>
+ 9ea:	81 30       	cpi	r24, 0x01	; 1
+ 9ec:	81 f4       	brne	.+32     	; 0xa0e <main+0x1ca>
+			if (setting_wait_counter >=200){
+ 9ee:	80 91 86 01 	lds	r24, 0x0186	; 0x800186 <setting_wait_counter>
+ 9f2:	90 91 87 01 	lds	r25, 0x0187	; 0x800187 <setting_wait_counter+0x1>
+ 9f6:	88 3c       	cpi	r24, 0xC8	; 200
+ 9f8:	91 05       	cpc	r25, r1
+ 9fa:	48 f0       	brcs	.+18     	; 0xa0e <main+0x1ca>
+			//	set_LED(ENABLE);
+				setting_wait_counter = 0;
+ 9fc:	10 92 87 01 	sts	0x0187, r1	; 0x800187 <setting_wait_counter+0x1>
+ a00:	10 92 86 01 	sts	0x0186, r1	; 0x800186 <setting_wait_counter>
+				setting_wait_flag = 0;				
+ a04:	10 92 85 01 	sts	0x0185, r1	; 0x800185 <setting_wait_flag>
+				learn_button = BUTTON_UP;
+ a08:	c0 93 61 00 	sts	0x0061, r28	; 0x800061 <learn_button.2181>
+				midi_learn();			
+ a0c:	aa dd       	rcall	.-1196   	; 0x562 <midi_learn>
+	
+
+	/************************************************************************/
+	/*                    keyscan                                           */
+	/************************************************************************/
+		if ((TIFR>>OCF2)&1)
+ a0e:	08 b6       	in	r0, 0x38	; 56
+ a10:	07 fe       	sbrs	r0, 7
+ a12:	c9 cf       	rjmp	.-110    	; 0x9a6 <main+0x162>
+		{
+			//keyscan(&buttons);
+			TCNT2 = 0; //reset timer
+ a14:	14 bc       	out	0x24, r1	; 36
+			TIFR |= (1 << OCF2); //reset flag		
+ a16:	88 b7       	in	r24, 0x38	; 56
+ a18:	80 68       	ori	r24, 0x80	; 128
+ a1a:	88 bf       	out	0x38, r24	; 56
+			
+			button_now = PINC & (1 << BUTTON_PIN);
+ a1c:	83 b3       	in	r24, 0x13	; 19
+ a1e:	82 70       	andi	r24, 0x02	; 2
+			
+			if (button_now != button_bounce){
+ a20:	90 91 7c 01 	lds	r25, 0x017C	; 0x80017c <button_bounce.2183>
+ a24:	89 17       	cp	r24, r25
+ a26:	19 f0       	breq	.+6      	; 0xa2e <main+0x1ea>
+				button_bounce = button_now;			
+ a28:	80 93 7c 01 	sts	0x017C, r24	; 0x80017c <button_bounce.2183>
+ a2c:	0d c0       	rjmp	.+26     	; 0xa48 <main+0x204>
+			}else{			
+										
+				if (button_now != button_last){			
+ a2e:	90 91 7b 01 	lds	r25, 0x017B	; 0x80017b <button_last.2184>
+ a32:	89 17       	cp	r24, r25
+ a34:	49 f0       	breq	.+18     	; 0xa48 <main+0x204>
+					
+					if(button_now == 0){
+ a36:	81 11       	cpse	r24, r1
+ a38:	03 c0       	rjmp	.+6      	; 0xa40 <main+0x1fc>
+						learn_button = BUTTON_RELEASED;
+ a3a:	10 93 61 00 	sts	0x0061, r17	; 0x800061 <learn_button.2181>
+ a3e:	02 c0       	rjmp	.+4      	; 0xa44 <main+0x200>
+						//set_LED(DISABLE);
+					}else{
+						learn_button = BUTTON_PRESSED;		
+ a40:	00 93 61 00 	sts	0x0061, r16	; 0x800061 <learn_button.2181>
+					//	set_LED(ENABLE);
+					}
+						
+					button_last = button_now;		
+ a44:	80 93 7b 01 	sts	0x017B, r24	; 0x80017b <button_last.2184>
+				}			
+			}
+
+			if(setting_wait_flag == 1)
+ a48:	80 91 85 01 	lds	r24, 0x0185	; 0x800185 <setting_wait_flag>
+ a4c:	81 30       	cpi	r24, 0x01	; 1
+ a4e:	09 f0       	breq	.+2      	; 0xa52 <main+0x20e>
+ a50:	aa cf       	rjmp	.-172    	; 0x9a6 <main+0x162>
+				setting_wait_counter++; 
+ a52:	80 91 86 01 	lds	r24, 0x0186	; 0x800186 <setting_wait_counter>
+ a56:	90 91 87 01 	lds	r25, 0x0187	; 0x800187 <setting_wait_counter+0x1>
+ a5a:	01 96       	adiw	r24, 0x01	; 1
+ a5c:	90 93 87 01 	sts	0x0187, r25	; 0x800187 <setting_wait_counter+0x1>
+ a60:	80 93 86 01 	sts	0x0186, r24	; 0x800186 <setting_wait_counter>
+ a64:	a0 cf       	rjmp	.-192    	; 0x9a6 <main+0x162>
+
+00000a66 <init_max5825>:
+
+#include <avr/io.h>
+#include "MAX5825.h"
+#include "general_twi.h"
+
+void init_max5825(void){
+ a66:	cf 93       	push	r28
+ a68:	df 93       	push	r29
+ a6a:	00 d0       	rcall	.+0      	; 0xa6c <init_max5825+0x6>
+ a6c:	cd b7       	in	r28, 0x3d	; 61
+ a6e:	de b7       	in	r29, 0x3e	; 62
+		
+	
+
+	uint8_t data[2] = {0};
+ a70:	1a 82       	std	Y+2, r1	; 0x02
+ a72:	19 82       	std	Y+1, r1	; 0x01
+	TWI_WRITE_BULK(MAX5825_ADDR,(MAX5825_REG_REF | 0b101),2,&data); //INT REF = 2.5V ALL DAC PWR ON 	
+ a74:	9e 01       	movw	r18, r28
+ a76:	2f 5f       	subi	r18, 0xFF	; 255
+ a78:	3f 4f       	sbci	r19, 0xFF	; 255
+ a7a:	42 e0       	ldi	r20, 0x02	; 2
+ a7c:	65 e2       	ldi	r22, 0x25	; 37
+ a7e:	80 e2       	ldi	r24, 0x20	; 32
+ a80:	85 db       	rcall	.-2294   	; 0x18c <TWI_WRITE_BULK>
+		
+	TWI_WRITE_BULK(MAX5825_ADDR,MAX5825_REG_CODELOADALL,2,&data); // all to zero 
+ a82:	9e 01       	movw	r18, r28
+ a84:	2f 5f       	subi	r18, 0xFF	; 255
+ a86:	3f 4f       	sbci	r19, 0xFF	; 255
+ a88:	42 e0       	ldi	r20, 0x02	; 2
+ a8a:	62 ec       	ldi	r22, 0xC2	; 194
+ a8c:	80 e2       	ldi	r24, 0x20	; 32
+ a8e:	7e db       	rcall	.-2308   	; 0x18c <TWI_WRITE_BULK>
+		
+	
+	return;
+}
+ a90:	0f 90       	pop	r0
+ a92:	0f 90       	pop	r0
+ a94:	df 91       	pop	r29
+ a96:	cf 91       	pop	r28
+ a98:	08 95       	ret
+
+00000a9a <test_max5825>:
+
+uint8_t test_max5825(void){
+ a9a:	cf 93       	push	r28
+ a9c:	df 93       	push	r29
+ a9e:	00 d0       	rcall	.+0      	; 0xaa0 <test_max5825+0x6>
+ aa0:	cd b7       	in	r28, 0x3d	; 61
+ aa2:	de b7       	in	r29, 0x3e	; 62
+	uint8_t retval = 0;
+	uint8_t buffer[2] = {0};
+ aa4:	1a 82       	std	Y+2, r1	; 0x02
+ aa6:	19 82       	std	Y+1, r1	; 0x01
+	
+	retval = TWI_READ_BULK(MAX5825_ADDR,0,2,&buffer);
+ aa8:	9e 01       	movw	r18, r28
+ aaa:	2f 5f       	subi	r18, 0xFF	; 255
+ aac:	3f 4f       	sbci	r19, 0xFF	; 255
+ aae:	42 e0       	ldi	r20, 0x02	; 2
+ ab0:	60 e0       	ldi	r22, 0x00	; 0
+ ab2:	80 e2       	ldi	r24, 0x20	; 32
+ ab4:	ec da       	rcall	.-2600   	; 0x8e <TWI_READ_BULK>
+	
+	return retval;
+}
+ ab6:	0f 90       	pop	r0
+ ab8:	0f 90       	pop	r0
+ aba:	df 91       	pop	r29
+ abc:	cf 91       	pop	r28
+ abe:	08 95       	ret
+
+00000ac0 <max5825_set_load_channel>:
+
+
+void max5825_set_load_channel(uint8_t ch, uint16_t value){
+ ac0:	cf 93       	push	r28
+ ac2:	df 93       	push	r29
+ ac4:	00 d0       	rcall	.+0      	; 0xac6 <max5825_set_load_channel+0x6>
+ ac6:	cd b7       	in	r28, 0x3d	; 61
+ ac8:	de b7       	in	r29, 0x3e	; 62
+	
+	uint8_t cmd_addr = (MAX5825_REG_CODEn_LOADn | (ch & 0x0F));
+	uint8_t data[2];
+	
+	data[0]= (uint8_t) ((value>>8) & 0xFF);
+ aca:	79 83       	std	Y+1, r23	; 0x01
+	data[1]= (uint8_t) (value & 0x00F0);
+ acc:	60 7f       	andi	r22, 0xF0	; 240
+ ace:	6a 83       	std	Y+2, r22	; 0x02
+
+	TWI_WRITE_BULK(MAX5825_ADDR,cmd_addr,2,&data);
+ ad0:	8f 70       	andi	r24, 0x0F	; 15
+ ad2:	68 2f       	mov	r22, r24
+ ad4:	60 6b       	ori	r22, 0xB0	; 176
+ ad6:	9e 01       	movw	r18, r28
+ ad8:	2f 5f       	subi	r18, 0xFF	; 255
+ ada:	3f 4f       	sbci	r19, 0xFF	; 255
+ adc:	42 e0       	ldi	r20, 0x02	; 2
+ ade:	80 e2       	ldi	r24, 0x20	; 32
+ ae0:	55 db       	rcall	.-2390   	; 0x18c <TWI_WRITE_BULK>
+	
+	return;
+ ae2:	0f 90       	pop	r0
+ ae4:	0f 90       	pop	r0
+ ae6:	df 91       	pop	r29
+ ae8:	cf 91       	pop	r28
+ aea:	08 95       	ret
+
+00000aec <eeprom_read_block>:
+ aec:	dc 01       	movw	r26, r24
+ aee:	cb 01       	movw	r24, r22
+
+00000af0 <eeprom_read_blraw>:
+ af0:	fc 01       	movw	r30, r24
+ af2:	e1 99       	sbic	0x1c, 1	; 28
+ af4:	fe cf       	rjmp	.-4      	; 0xaf2 <eeprom_read_blraw+0x2>
+ af6:	06 c0       	rjmp	.+12     	; 0xb04 <eeprom_read_blraw+0x14>
+ af8:	ff bb       	out	0x1f, r31	; 31
+ afa:	ee bb       	out	0x1e, r30	; 30
+ afc:	e0 9a       	sbi	0x1c, 0	; 28
+ afe:	31 96       	adiw	r30, 0x01	; 1
+ b00:	0d b2       	in	r0, 0x1d	; 29
+ b02:	0d 92       	st	X+, r0
+ b04:	41 50       	subi	r20, 0x01	; 1
+ b06:	50 40       	sbci	r21, 0x00	; 0
+ b08:	b8 f7       	brcc	.-18     	; 0xaf8 <eeprom_read_blraw+0x8>
+ b0a:	08 95       	ret
+
+00000b0c <eeprom_read_byte>:
+ b0c:	e1 99       	sbic	0x1c, 1	; 28
+ b0e:	fe cf       	rjmp	.-4      	; 0xb0c <eeprom_read_byte>
+ b10:	9f bb       	out	0x1f, r25	; 31
+ b12:	8e bb       	out	0x1e, r24	; 30
+ b14:	e0 9a       	sbi	0x1c, 0	; 28
+ b16:	99 27       	eor	r25, r25
+ b18:	8d b3       	in	r24, 0x1d	; 29
+ b1a:	08 95       	ret
+
+00000b1c <eeprom_write_block>:
+ b1c:	dc 01       	movw	r26, r24
+ b1e:	cb 01       	movw	r24, r22
+ b20:	02 c0       	rjmp	.+4      	; 0xb26 <eeprom_write_block+0xa>
+ b22:	2d 91       	ld	r18, X+
+ b24:	05 d0       	rcall	.+10     	; 0xb30 <eeprom_write_r18>
+ b26:	41 50       	subi	r20, 0x01	; 1
+ b28:	50 40       	sbci	r21, 0x00	; 0
+ b2a:	d8 f7       	brcc	.-10     	; 0xb22 <eeprom_write_block+0x6>
+ b2c:	08 95       	ret
+
+00000b2e <eeprom_write_byte>:
+ b2e:	26 2f       	mov	r18, r22
+
+00000b30 <eeprom_write_r18>:
+ b30:	e1 99       	sbic	0x1c, 1	; 28
+ b32:	fe cf       	rjmp	.-4      	; 0xb30 <eeprom_write_r18>
+ b34:	9f bb       	out	0x1f, r25	; 31
+ b36:	8e bb       	out	0x1e, r24	; 30
+ b38:	2d bb       	out	0x1d, r18	; 29
+ b3a:	0f b6       	in	r0, 0x3f	; 63
+ b3c:	f8 94       	cli
+ b3e:	e2 9a       	sbi	0x1c, 2	; 28
+ b40:	e1 9a       	sbi	0x1c, 1	; 28
+ b42:	0f be       	out	0x3f, r0	; 63
+ b44:	01 96       	adiw	r24, 0x01	; 1
+ b46:	08 95       	ret
+
+00000b48 <_exit>:
+ b48:	f8 94       	cli
+
+00000b4a <__stop_program>:
+ b4a:	ff cf       	rjmp	.-2      	; 0xb4a <__stop_program>

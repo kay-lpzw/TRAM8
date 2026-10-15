@@ -62,9 +62,9 @@ void clear_pin_inv(uint8_t pinnr);
 #define MODE_PITCH 3
 
 #define EEPROM_CHANNEL_ADDR	(uint8_t *) 0x100 
-#define EEPROM_MAP_ADDR		(uint8_t *) 0x101
+#define EEPROM_MAP_ADDR		(uint8_t *) 0x101	// 8 bytes
 #define EEPROM_MODE_ADDR	(uint8_t *) 0x110
-#define	EEPROM_PRESET_ADDR	(uint8_t *) 0x111
+#define	EEPROM_CALIB_ADDR	(uint8_t *) 0x111 // 8 bytes
 
 #define LED_pin PC0
 #define BUTTON_PIN PC1
@@ -93,6 +93,8 @@ uint8_t midi_note_map_default[8] = {60,61,62,63,64,65,66,67};
 	
 uint8_t midi_ch_map[8] = {0,1,2,3,4,5,6,7};
 uint8_t midi_ch_map_default[8] = {0,1,2,3,4,5,6,7};
+	
+int8_t cv_out_calibration[8] = {0};
 	
 
 uint8_t midi_buff[3] = {0,0,0};
@@ -193,24 +195,28 @@ int main(void)
 /* LOAD MIDI MAP FROM EEPROM*/
 	do {} while (!eeprom_is_ready());
 	//load Channel 
-	midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
-	do {} while (!eeprom_is_ready());
+	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
+	//do {} while (!eeprom_is_ready());
 	//load map
-	eeprom_read_block(&midi_note_map,EEPROM_MAP_ADDR,8);	
+	eeprom_read_block(&midi_ch_map,EEPROM_MAP_ADDR,8);	
 	do {} while (!eeprom_is_ready());
-	//load Channel
+	//load calibration data
+	eeprom_read_block(&cv_out_calibration,EEPROM_CALIB_ADDR,8);	
+	do {} while (!eeprom_is_ready());	
+	
+	//load mode
 	module_mode = eeprom_read_byte(EEPROM_MODE_ADDR);	
-	module_mode = module_mode & 0b11;
+//	module_mode = module_mode & 0b11;
 	
 	//DEBUG 
-	module_mode = MODE_PITCH;
+//	module_mode = MODE_PITCH;
 	
 	
 	do {} while (!eeprom_is_ready());
 	//set map to default if never learned:
 //
-	//if (midi_note_map[0]==0xFF)
-		//set_default();
+	if (module_mode != MODE_PITCH)
+		set_default();
 
 	
 /* CHECK FOR EXPANDERS */
@@ -351,7 +357,7 @@ void midi_learn(void)
 	static uint8_t button_now = 0;
 	static uint8_t button_bounce = 0;
 	static uint8_t button_last = 0;
-	uint8_t blink_counter = 1;
+	uint16_t blink_counter = 1;
 	uint8_t firstrelease_flag = 1;
 		
 	midi_learn_mode = 1; //set global flag for MIDI RX ISR
@@ -376,12 +382,12 @@ void midi_learn(void)
 				setting_wait_flag = 0;
 				learn_button = BUTTON_UP;
 	
-				if (!firstrelease_flag){
-					if (module_mode==MODE_VELOCITY)
-						module_mode = MODE_CC;
-					else
-						module_mode = MODE_VELOCITY;
-				}
+				//if (!firstrelease_flag){
+					//if (module_mode==MODE_VELOCITY)
+						//module_mode = MODE_CC;
+					//else
+						//module_mode = MODE_VELOCITY;
+				//}
 			
 				firstrelease_flag = 0;
 			}
@@ -424,11 +430,37 @@ void midi_learn(void)
 			blink_counter++;
 			
 			if ((blink_counter&0xF) == 0){
-				if (module_mode==MODE_VELOCITY)
-					set_LED(ENABLE);
-				else
+				//if (module_mode==MODE_VELOCITY)
+					//set_LED(ENABLE);
+				//else
 					set_LED(TOGGLE);
 			}	
+			
+			if((blink_counter&0xFF) < 0x7f)
+			{
+				set_pitch(0,0);
+				set_pitch(1,0);				
+				set_pitch(2,0);	
+				set_pitch(3,0);
+				set_pitch(4,0);
+				set_pitch(5,0);				
+				set_pitch(6,0);
+				set_pitch(7,0);						
+				set_pitch(8,0);			
+			}
+			if((blink_counter&0xFF)  >= 0x7f)
+			{
+				set_pitch(0,36);
+				set_pitch(1,36);
+				set_pitch(2,36);
+				set_pitch(3,36);
+				set_pitch(4,36);
+				set_pitch(5,36);
+				set_pitch(6,36);
+				set_pitch(7,36);
+				set_pitch(8,36);
+			}			
+			
 					
 			if (button_now != button_bounce){
 				button_bounce = button_now;
@@ -461,19 +493,10 @@ void midi_learn(void)
 
 	//SAVE TO EEPROM 
 	do {} while (!eeprom_is_ready());
-	//save Channel
-	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
-	eeprom_write_byte(EEPROM_CHANNEL_ADDR,midi_channel);
-	
+	eeprom_write_block(&midi_ch_map,EEPROM_MAP_ADDR,8);
+
 	do {} while (!eeprom_is_ready());
-	//save Channel
-	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
-	eeprom_write_byte(EEPROM_MODE_ADDR,module_mode);
-			
-	do {} while (!eeprom_is_ready());
-	//load map
-	//	eeprom_read_block(&midi_note_map,EEPROM_MAP_ADDR,8);
-	eeprom_write_block(&midi_note_map,EEPROM_MAP_ADDR,8);
+	eeprom_write_block(&cv_out_calibration,EEPROM_CALIB_ADDR,8);
 
 	//ALL OFF
 	(*clear_pin_ptr)(0);
@@ -493,45 +516,38 @@ void midi_learn(void)
 
 
 /************************************************************************/
-
+/*                       SET DEFAULTS                                            */
+/************************************************************************/
 void set_default(void){
 	//MIDI
-	midi_channel = 9;
+//	midi_channel = 9;
 	module_mode = MODE_PITCH;
-	memcpy(&midi_note_map,&midi_note_map_default,8);
+//	memcpy(&midi_note_map,&midi_note_map_default,8);
 	memcpy(&midi_ch_map,&midi_ch_map_default,8);	
 	
-	////clock divider
-	////reset pulse edge
-	//presets.clk_prescaler = DISABLE;
-	//presets.reset_invert = DISABLE;
-	//presets.velocity_mute = DISABLE;
-	//presets.midi_conv_en = ENABLE;
+	for (uint8_t i=0;i<8;i++)
+	{
+		cv_out_calibration[i] = 0;
+	}
 	
-	//SAVE TO EEPROM
-	do {} while (!eeprom_is_ready());
-	//save Channel
-	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
-	eeprom_write_byte(EEPROM_CHANNEL_ADDR,midi_channel);
-	
-	do {} while (!eeprom_is_ready());/*				SET DEFAULTS                                            */
-/************************************************************************/
 
-
-	//load map
-	//	eeprom_read_block(&midi_note_map,EEPROM_MAP_ADDR,8);
-	eeprom_write_block(&midi_ch_map,EEPROM_MAP_ADDR,8);
-	
-	//SAVE TO EEPROM
-	do {} while (!eeprom_is_ready());
-	//save Channel
-	//midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
-	eeprom_write_byte(EEPROM_MODE_ADDR,module_mode);	
-	
+	////SAVE TO EEPROM
 	//do {} while (!eeprom_is_ready());
-	////load map
-	////	eeprom_read_block(&midi_note_map,EEPROM_MAP_ADDR,8);
-	//eeprom_write_block(&presets,EEPROM_PRESET_ADDR,sizeof(sys_presets));
+	////save Channel
+	////midi_channel = eeprom_read_byte(EEPROM_CHANNEL_ADDR);
+	//eeprom_write_byte(EEPROM_CHANNEL_ADDR,midi_channel);
+	//
+	do {} while (!eeprom_is_ready());		
+	eeprom_write_block(&midi_ch_map,EEPROM_MAP_ADDR,8);
+
+
+	//SAVE TO EEPROM
+	do {} while (!eeprom_is_ready());
+	//save mode
+	eeprom_write_byte(EEPROM_MODE_ADDR,module_mode);
+		
+	do {} while (!eeprom_is_ready());
+	eeprom_write_block(&cv_out_calibration,EEPROM_CALIB_ADDR,8);
 	
 	return;
 }
@@ -602,6 +618,27 @@ ISR(USART_RXC_vect)
 				}
 
 			}
+			if (((midi_buff[0]&0xF0) == MIDI_CC)&&(midi_learn_mode)){
+				uint8_t controller = 0;
+				controller = midi_buff[1];
+								
+				switch(controller){
+					case 69: cv_out_calibration[0] = midi_buff[2] - 64; break;
+					case 70: cv_out_calibration[1] = midi_buff[2] - 64; break;
+					case 71: cv_out_calibration[2] = midi_buff[2] - 64; break;
+					case 72: cv_out_calibration[3] = midi_buff[2] - 64; break;
+					case 73: cv_out_calibration[4] = midi_buff[2] - 64; break;
+					case 74: cv_out_calibration[5] = midi_buff[2] - 64; break;
+					case 75: cv_out_calibration[6] = midi_buff[2] - 64; break;
+					case 76: cv_out_calibration[7] = midi_buff[2] - 64; break;
+					default: break;
+				}//END SWITCH
+								
+			}//END CC
+			
+			
+			
+			
 			
 			
 			//BUFFER TRANSLATE
@@ -630,26 +667,10 @@ ISR(USART_RXC_vect)
 							}
 						}//in the map 
 					}//loop 1-8
-			//
+
 				//}//NOTE ON OR NOTE OFF
 				 
-				if (((midi_buff[0]&0xF0) == MIDI_CC)&&(module_mode==MODE_CC)){
-					uint8_t controller = 0;
-					controller = midi_buff[1];
-										
-					switch(controller){
-						case 69: set_velocity(0,midi_buff[2]); break;
-						case 70: set_velocity(1,midi_buff[2]); break;
-						case 71: set_velocity(2,midi_buff[2]); break;
-						case 72: set_velocity(3,midi_buff[2]); break;
-						case 73: set_velocity(4,midi_buff[2]); break;
-						case 74: set_velocity(5,midi_buff[2]); break;
-						case 75: set_velocity(6,midi_buff[2]); break;
-						case 76: set_velocity(7,midi_buff[2]); break;
-						default: break;
-					}//END SWITCH					
-					
-				}//END CC
+
 			}
 		}
 	}
@@ -669,7 +690,9 @@ void set_velocity(uint8_t ch, uint8_t velo){
 
 
 void set_pitch(uint8_t ch, uint8_t note_value){
-	#define MAX_NOTE 97
+	#define MAX_NOTE 96
+	#define MAX_DATA 0xFF00
+	#define BASE_GAIN 618
 	 
 	if (note_value > MAX_NOTE)
 	{
@@ -677,10 +700,13 @@ void set_pitch(uint8_t ch, uint8_t note_value){
 	}
 	
 	uint16_t data = 0;
+	ch = ch & 0b111; //fuse the channel to 8 max
 	
-	data = note_value * 661; 
+	int16_t tmp = (BASE_GAIN + (int16_t) cv_out_calibration[ch]);
 	
-	max5825_set_load_channel((ch&0x0F),data);	
+	data = note_value * tmp; 
+		
+	max5825_set_load_channel((ch&0x0F),(data & 0xFFF0));	
 	
 	return;
 }
